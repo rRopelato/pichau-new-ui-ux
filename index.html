@@ -61,7 +61,7 @@
   <!-- 2. Main Header -->
   <header class="header">
     <div class="container header__inner">
-      <a href="#top" class="brand" aria-label="Pichau — Página Inicial">
+      <a href="#/" class="brand" aria-label="Pichau — Página Inicial">
         <img src="assets/pichau/pichau-wordmark-white.webp" alt="Pichau" class="brand__logo brand__logo--dark" width="128" height="30" />
         <img src="assets/pichau/pichau-wordmark-red.webp" alt="Pichau" class="brand__logo brand__logo--light" width="128" height="30" />
       </a>
@@ -73,8 +73,12 @@
             <label for="search-category-select" class="sr-only">Categoria</label>
             <select id="search-category-select" class="search-bar__select">
               <option value="all">Categorias</option>
+              <option value="hardware">Hardware</option>
               <option value="gpu">Placas de Vídeo</option>
               <option value="cpu">Processadores</option>
+              <option value="mobo">Placas-Mãe</option>
+              <option value="ram">Memórias RAM</option>
+              <option value="ssd">SSDs</option>
               <option value="monitors">Monitores</option>
               <option value="pcs">PCs Prontos</option>
               <option value="notebooks">Notebooks</option>
@@ -172,65 +176,66 @@
   <!-- 3. Sub-Navigation Bar -->
   <nav class="subnav" aria-label="Departamentos principais">
     <div class="container subnav__inner">
-      <button type="button" class="subnav__cta" data-open-builder>
+      <button type="button" class="subnav__menu-btn" id="open-departments-btn" aria-label="Abrir menu de departamentos">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+        Departamentos
+      </button>
+
+      <a href="#/monte-seu-pc" class="subnav__cta">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="4" y="4" width="16" height="16" rx="2"/>
           <rect x="9" y="9" width="6" height="6"/>
           <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
         </svg>
         Monte seu PC
-      </button>
+      </a>
 
       <div class="subnav__list">
-        <button type="button" class="subnav__item" data-filter-cat="gpu">
+        <a href="#/categoria/hardware" class="subnav__item" data-nav-slug="hardware">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
           </svg>
           Hardware
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="pcs">
+        </a>
+        <a href="#/categoria/pcs" class="subnav__item" data-nav-slug="pcs">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
           </svg>
           Computadores
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="notebooks">
+        </a>
+        <a href="#/categoria/notebooks" class="subnav__item" data-nav-slug="notebooks">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
           </svg>
           Notebooks
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="monitors">
+        </a>
+        <a href="#/categoria/monitors" class="subnav__item" data-nav-slug="monitors">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
           </svg>
           Monitores
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="peripherals">
+        </a>
+        <a href="#/categoria/peripherals" class="subnav__item" data-nav-slug="peripherals">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
           </svg>
           Periféricos
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="chairs">
+        </a>
+        <a href="#/categoria/chairs" class="subnav__item" data-nav-slug="chairs">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="5" y="11" width="14" height="6" rx="2"/><path d="M12 17v4M8 21h8"/>
           </svg>
           Cadeiras Gamer
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="all">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="6"/>
-          </svg>
-          Consoles &amp; Games
-        </button>
-        <button type="button" class="subnav__item" data-filter-cat="all">
+        </a>
+        <a href="#/categoria/all" class="subnav__item" data-nav-slug="all">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" x2="7.01" y1="7" y2="7"/>
           </svg>
-          Outlet
-        </button>
-        <a href="#ofertas" class="subnav__item subnav__item--hot">
+          Catálogo
+        </a>
+        <a href="#/categoria/ofertas" class="subnav__item subnav__item--hot" data-nav-slug="ofertas">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
           </svg>
@@ -241,6 +246,7 @@
   </nav>
 
   <main id="top">
+    <div id="view-home" class="page-view is-active">
     <!-- 4. Hero Banner Carousel -->
     <section class="hero-section" aria-label="Destaques em promoção">
       <div class="container">
@@ -459,6 +465,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="catalogo-heading">Destaques do Catálogo</h2>
+          <a href="#/categoria/all" class="btn-secondary" style="padding: 8px 14px; font-size: 13px;">Ver catálogo completo →</a>
         </div>
 
         <div class="catalog-toolbar">
@@ -466,9 +473,9 @@
             <button type="button" class="filter-tab is-active" data-cat="all" role="tab" aria-selected="true">Todos</button>
             <button type="button" class="filter-tab" data-cat="gpu" role="tab">Placas de Vídeo</button>
             <button type="button" class="filter-tab" data-cat="cpu" role="tab">Processadores</button>
+            <button type="button" class="filter-tab" data-cat="mobo" role="tab">Placas-Mãe</button>
             <button type="button" class="filter-tab" data-cat="monitors" role="tab">Monitores</button>
             <button type="button" class="filter-tab" data-cat="pcs" role="tab">PCs Prontos</button>
-            <button type="button" class="filter-tab" data-cat="notebooks" role="tab">Notebooks</button>
             <button type="button" class="filter-tab" data-cat="peripherals" role="tab">Periféricos</button>
             <button type="button" class="filter-tab" data-cat="chairs" role="tab">Cadeiras</button>
           </div>
@@ -507,7 +514,7 @@
             </div>
             <div class="hero-slide__actions">
               <button type="button" class="btn-primary" id="add-preset-cart-btn">Adicionar Setup ao Carrinho</button>
-              <button type="button" class="btn-secondary" data-open-builder>Personalizar Peças</button>
+              <a href="#/monte-seu-pc" class="btn-secondary">Personalizar Peças →</a>
             </div>
           </div>
 
@@ -522,17 +529,38 @@
     <section class="section" aria-label="Marcas parceiras">
       <div class="container">
         <div class="brands-strip">
-          <div class="brand-pill">NVIDIA</div>
-          <div class="brand-pill">AMD</div>
-          <div class="brand-pill">INTEL</div>
-          <div class="brand-pill">ASUS ROG</div>
-          <div class="brand-pill">CORSAIR</div>
-          <div class="brand-pill">LOGITECH G</div>
-          <div class="brand-pill">KINGSTON</div>
-          <div class="brand-pill">MANCER</div>
+          <a href="#/categoria/gpu" class="brand-pill">NVIDIA</a>
+          <a href="#/categoria/cpu" class="brand-pill">AMD</a>
+          <a href="#/categoria/cpu" class="brand-pill">INTEL</a>
+          <a href="#/categoria/hardware" class="brand-pill">ASUS ROG</a>
+          <a href="#/categoria/peripherals" class="brand-pill">CORSAIR</a>
+          <a href="#/categoria/peripherals" class="brand-pill">LOGITECH G</a>
+          <a href="#/categoria/ssd" class="brand-pill">KINGSTON</a>
+          <a href="#/categoria/pcs" class="brand-pill">MANCER</a>
         </div>
       </div>
     </section>
+    </div><!-- /#view-home -->
+
+    <!-- VIEW: Category / Catalog Page with Sidebar Filters & Pagination -->
+    <div id="view-category" class="page-view" aria-label="Catálogo de Produtos">
+      <div class="container page-shell" id="category-page-root"></div>
+    </div>
+
+    <!-- VIEW: Full-Page "Monte Seu PC" 8-Step Configurator -->
+    <div id="view-builder" class="page-view" aria-label="Monte Seu PC">
+      <div class="container page-shell" id="builder-page-root"></div>
+    </div>
+
+    <!-- VIEW: Product Detail Page (PDP) -->
+    <div id="view-product" class="page-view" aria-label="Detalhes do Produto">
+      <div class="container page-shell" id="product-page-root"></div>
+    </div>
+
+    <!-- VIEW: Dedicated Checkout Page -->
+    <div id="view-checkout" class="page-view" aria-label="Finalizar Pedido">
+      <div class="container page-shell" id="checkout-page-root"></div>
+    </div>
   </main>
 
   <!-- 11. Structured Footer -->
@@ -554,21 +582,22 @@
         <div>
           <h4 class="footer-col__title">Departamentos</h4>
           <ul class="footer-col__list">
-            <li><button type="button" class="footer-col__link" data-filter-cat="gpu">Placas de Vídeo</button></li>
-            <li><button type="button" class="footer-col__link" data-filter-cat="cpu">Processadores</button></li>
-            <li><button type="button" class="footer-col__link" data-filter-cat="pcs">PCs Gamer Prontos</button></li>
-            <li><button type="button" class="footer-col__link" data-filter-cat="monitors">Monitores Gamer</button></li>
-            <li><button type="button" class="footer-col__link" data-filter-cat="peripherals">Periféricos</button></li>
+            <li><a href="#/categoria/gpu" class="footer-col__link">Placas de Vídeo</a></li>
+            <li><a href="#/categoria/cpu" class="footer-col__link">Processadores</a></li>
+            <li><a href="#/categoria/pcs" class="footer-col__link">PCs Gamer Prontos</a></li>
+            <li><a href="#/categoria/monitors" class="footer-col__link">Monitores Gamer</a></li>
+            <li><a href="#/categoria/peripherals" class="footer-col__link">Periféricos</a></li>
+            <li><a href="#/monte-seu-pc" class="footer-col__link">Monte Seu PC</a></li>
           </ul>
         </div>
         <div>
           <h4 class="footer-col__title">Institucional</h4>
           <ul class="footer-col__list">
-            <li><a href="#top" class="footer-col__link">Sobre a Pichau</a></li>
-            <li><a href="#top" class="footer-col__link">Nossas Lojas Físicas</a></li>
-            <li><a href="#top" class="footer-col__link">Política de Garantia e RMA</a></li>
-            <li><a href="#top" class="footer-col__link">Política de Privacidade</a></li>
-            <li><a href="#top" class="footer-col__link">Vendas Corporativas B2B</a></li>
+            <li><a href="#/" class="footer-col__link">Sobre a Pichau</a></li>
+            <li><a href="#/" class="footer-col__link">Nossas Lojas Físicas</a></li>
+            <li><a href="#/" class="footer-col__link">Política de Garantia e RMA</a></li>
+            <li><a href="#/" class="footer-col__link">Política de Privacidade</a></li>
+            <li><a href="#/" class="footer-col__link">Vendas Corporativas B2B</a></li>
           </ul>
         </div>
         <div>
@@ -594,10 +623,10 @@
       </div>
 
       <div class="footer-bottom">
-        <span class="brand">
+        <a href="#/" class="brand" aria-label="Pichau — Início">
           <img src="assets/pichau/pichau-wordmark-white.webp" alt="Pichau" class="brand__logo brand__logo--footer brand__logo--dark" width="96" height="22" />
           <img src="assets/pichau/pichau-wordmark-red.webp" alt="Pichau" class="brand__logo brand__logo--footer brand__logo--light" width="96" height="22" />
-        </span>
+        </a>
         <span>PICHAU INFORMÁTICA • CNPJ 09.376.495/0001-22 • Joinville, SC</span>
         <span>Redesign conceitual focado em hierarquia visual e conforto ocular</span>
       </div>
@@ -606,6 +635,29 @@
 
   <!-- Shared Backdrop Overlay -->
   <div class="overlay" id="overlay"></div>
+
+  <!-- Left Departments Accordion Drawer -->
+  <aside class="drawer drawer--left" id="departments-drawer" aria-label="Menu de departamentos" aria-hidden="true">
+    <div class="drawer__header">
+      <a href="#/" class="brand" data-close-all aria-label="Pichau — Início">
+        <img src="assets/pichau/pichau-wordmark-white.webp" alt="Pichau" class="brand__logo brand__logo--dark" style="height: 24px;" width="104" height="24" />
+        <img src="assets/pichau/pichau-wordmark-red.webp" alt="Pichau" class="brand__logo brand__logo--light" style="height: 24px;" width="104" height="24" />
+      </a>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar menu de departamentos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <a href="#/monte-seu-pc" class="btn-primary dept-drawer__cta" data-close-all>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+        </svg>
+        MONTE SEU PC
+      </a>
+      <div class="dept-drawer__section-label">Categorias</div>
+      <div class="dept-accordion" id="departments-accordion"></div>
+    </div>
+  </aside>
 
   <!-- Cart Slide-Over Drawer -->
   <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">

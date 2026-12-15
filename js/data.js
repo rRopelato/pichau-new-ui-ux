@@ -1,16 +1,112 @@
 /* ==========================================================================
-   Pichau Redesign — Product Catalog & PC Builder Data (Official Pichau Assets)
+   Pichau Redesign — Full Multi-Page Catalog, Department Tree & PC Builder Data
+   All product photography sourced from official media.pichau.com.br assets
    ========================================================================== */
 
 window.PICHAU_DATA = {
+  // Department Tree for Left Accordion Drawer & Breadcrumbs
+  departments: [
+    {
+      slug: 'hardware',
+      label: 'Hardware',
+      icon: 'cpu',
+      subcategories: [
+        { slug: 'gpu', label: 'Placas de Vídeo' },
+        { slug: 'cpu', label: 'Processadores' },
+        { slug: 'mobo', label: 'Placas-Mãe' },
+        { slug: 'ram', label: 'Memórias RAM' },
+        { slug: 'ssd', label: 'SSDs & Armazenamento' },
+        { slug: 'cooler', label: 'Coolers & Water Coolers' },
+        { slug: 'psu', label: 'Fontes de Alimentação' }
+      ]
+    },
+    {
+      slug: 'peripherals',
+      label: 'Periféricos',
+      icon: 'keyboard',
+      subcategories: [
+        { slug: 'peripherals', label: 'Todos os Periféricos' },
+        { slug: 'keyboard', label: 'Teclados Mecânicos' },
+        { slug: 'mouse', label: 'Mouses Gamer' },
+        { slug: 'headset', label: 'Headsets Gamer' }
+      ]
+    },
+    {
+      slug: 'pcs',
+      label: 'Computadores',
+      icon: 'pc',
+      subcategories: [
+        { slug: 'pcs', label: 'PCs Gamer Prontos' },
+        { slug: 'pcs-pro', label: 'Alta Performance 1440p / 4K' }
+      ]
+    },
+    {
+      slug: 'monitors',
+      label: 'Monitores',
+      icon: 'monitor',
+      subcategories: [
+        { slug: 'monitors', label: 'Monitores Gamer 165Hz / 240Hz' }
+      ]
+    },
+    {
+      slug: 'chairs',
+      label: 'Cadeiras e Mesas Gamer',
+      icon: 'chair',
+      subcategories: [
+        { slug: 'chairs', label: 'Cadeiras Gamer Pichau' }
+      ]
+    },
+    {
+      slug: 'notebooks',
+      label: 'Notebooks e Portáteis',
+      icon: 'laptop',
+      subcategories: [
+        { slug: 'notebooks', label: 'Notebooks Gamer RTX' }
+      ]
+    },
+    {
+      slug: 'ofertas',
+      label: 'Super Ofertas',
+      icon: 'flame',
+      subcategories: []
+    }
+  ],
+
+  categoryLabels: {
+    all: 'Todos os Produtos',
+    hardware: 'Hardware',
+    gpu: 'Placas de Vídeo',
+    cpu: 'Processadores',
+    mobo: 'Placas-Mãe',
+    ram: 'Memórias RAM',
+    ssd: 'SSDs & Armazenamento',
+    cooler: 'Coolers & Water Coolers',
+    psu: 'Fontes de Alimentação',
+    peripherals: 'Periféricos',
+    keyboard: 'Teclados Mecânicos',
+    mouse: 'Mouses Gamer',
+    headset: 'Headsets Gamer',
+    pcs: 'PCs Gamer Prontos',
+    'pcs-pro': 'PCs Alta Performance',
+    monitors: 'Monitores Gamer',
+    chairs: 'Cadeiras Gamer',
+    notebooks: 'Notebooks Gamer',
+    ofertas: 'Super Ofertas do Dia'
+  },
+
+  // 21 Official Pichau Catalog Products
   products: [
-    // --- 4 Ofertas do Dia (Official Pichau Catalog Photos) ---
+    // --- 4 Ofertas do Dia ---
     {
       id: 'asus-rtx-4070-ti-super',
       title: 'Placa de Vídeo ASUS ProArt GeForce RTX 4070 Ti Super OC 16GB',
+      brand: 'ASUS',
       category: 'gpu',
+      department: 'hardware',
+      subtags: ['gpu', 'hardware', 'ofertas'],
       categoryLabel: 'Placas de Vídeo',
       dailyDeal: true,
+      freeShipping: true,
       badge: { text: '15% OFF', type: 'discount' },
       rating: 4.9,
       reviews: 184,
@@ -18,21 +114,27 @@ window.PICHAU_DATA = {
       pixPrice: 5299.90,
       installmentPrice: 519.65,
       installments: 12,
+      sku: 'PROART-RTX4070TIS-O16G',
+      stock: 14,
       image: 'assets/pichau/gpu_proart_4070tis.webp',
       pichauUrl: 'https://www.pichau.com.br/placa-de-video-asus-geforce-rtx-4070-ti-super-proart-oc-16gb-gddr6x-256-bits-proart-rtx4070tis-o16g',
       specs: [
         '16GB GDDR6X • Interface 256-bit • 8448 Núcleos CUDA',
         'Arquitetura NVIDIA Ada Lovelace com DLSS 3.5',
-        'Sistema Triple Fan Axial-tech silencioso e compacto',
-        'Garantia nacional de 36 meses'
+        'Sistema Triple Fan Axial-tech silencioso de 2.5 slots',
+        'Garantia nacional oficial de 36 meses'
       ]
     },
     {
       id: 'amd-ryzen-7-7800x3d',
-      title: 'Processador AMD Ryzen 7 7800X3D, 4.2GHz (5.0GHz Turbo)',
+      title: 'Processador AMD Ryzen 7 7800X3D, 4.2GHz (5.0GHz Turbo), AM5',
+      brand: 'AMD',
       category: 'cpu',
+      department: 'hardware',
+      subtags: ['cpu', 'hardware', 'ofertas'],
       categoryLabel: 'Processadores',
       dailyDeal: true,
+      freeShipping: true,
       badge: { text: 'Oferta', type: 'offer' },
       rating: 4.9,
       reviews: 312,
@@ -40,6 +142,8 @@ window.PICHAU_DATA = {
       pixPrice: 2699.90,
       installmentPrice: 274.99,
       installments: 12,
+      sku: '100-100000910WOF',
+      stock: 22,
       image: 'assets/pichau/cpu_ryzen7_7800x3d.webp',
       pichauUrl: 'https://www.pichau.com.br/processador-amd-ryzen-7-7800x3d-8-core-16-threads-4-2ghz-5-0ghzturbo-cache-104mb-am5-100-100000910wof',
       specs: [
@@ -52,9 +156,13 @@ window.PICHAU_DATA = {
     {
       id: 'monitor-pichau-centauri-27',
       title: 'Monitor Gamer Pichau Centauri Pulse 27", IPS, QHD, 165Hz, 1ms',
+      brand: 'Pichau',
       category: 'monitors',
+      department: 'monitors',
+      subtags: ['monitors', 'ofertas'],
       categoryLabel: 'Monitores',
       dailyDeal: true,
+      freeShipping: true,
       badge: { text: 'Frete Grátis', type: 'shipping' },
       rating: 4.8,
       reviews: 95,
@@ -62,6 +170,8 @@ window.PICHAU_DATA = {
       pixPrice: 1499.90,
       installmentPrice: 146.92,
       installments: 12,
+      sku: 'PG-CRPLS27-BL01',
+      stock: 31,
       image: 'assets/pichau/monitor_centauri_165.webp',
       pichauUrl: 'https://www.pichau.com.br/monitor-gamer-pichau-centauri-pulse-27-27-pol-ips-2k-165hz-1ms-freesync-hdmi-dp-pg-crpls27-bl01',
       specs: [
@@ -73,10 +183,14 @@ window.PICHAU_DATA = {
     },
     {
       id: 'pc-pichau-apollo-i7',
-      title: 'PC Gamer Pichau Highflyer, Intel i7-14700F, RTX 4060, 32GB',
+      title: 'PC Gamer Pichau Highflyer, Intel i7-14700F, RTX 4060, 32GB DDR5',
+      brand: 'Pichau',
       category: 'pcs',
+      department: 'pcs',
+      subtags: ['pcs', 'pcs-pro', 'ofertas'],
       categoryLabel: 'PCs Prontos',
       dailyDeal: true,
+      freeShipping: true,
       badge: { text: 'Mais Vendido', type: 'bestseller' },
       rating: 4.8,
       reviews: 67,
@@ -84,6 +198,8 @@ window.PICHAU_DATA = {
       pixPrice: 5999.90,
       installmentPrice: 588.23,
       installments: 12,
+      sku: 'PCH-HIGHFLYER-14700',
+      stock: 9,
       image: 'assets/pichau/pc_cv450.webp',
       pichauUrl: 'https://www.pichau.com.br/computadores/pichau-gamer',
       specs: [
@@ -94,13 +210,299 @@ window.PICHAU_DATA = {
       ]
     },
 
-    // --- Catálogo em Destaque ---
+    // --- Hardware & Componentes ---
+    {
+      id: 'asus-dual-rtx-4070-ti-super',
+      title: 'Placa de Vídeo ASUS GeForce RTX 4070 Ti Super Dual OC 16GB',
+      brand: 'ASUS',
+      category: 'gpu',
+      department: 'hardware',
+      subtags: ['gpu', 'hardware', 'ofertas'],
+      categoryLabel: 'Placas de Vídeo',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Oferta', type: 'offer' },
+      rating: 4.8,
+      reviews: 163,
+      oldPrice: 5799.90,
+      pixPrice: 4899.90,
+      installmentPrice: 480.38,
+      installments: 12,
+      sku: 'DUAL-RTX4070TIS-O16G',
+      stock: 11,
+      image: 'assets/pichau/gpu_dual_4070tis.webp',
+      pichauUrl: 'https://www.pichau.com.br/placa-de-video-asus-geforce-rtx-4070-ti-super-dual-oc-edition-16gb-gddr6x-256-bit-dual-rtx4070tis-o16g',
+      specs: [
+        '16GB GDDR6X 256-bit • Clock Boost até 2655 MHz (Modo OC)',
+        'Ventoinhas Axial-tech duplas com design de 2.56 slots',
+        'NVIDIA DLSS 3 com Frame Generation e Ray Tracing Gen 3',
+        '1x HDMI 2.1a + 3x DisplayPort 1.4a'
+      ]
+    },
+    {
+      id: 'intel-core-i7-14700',
+      title: 'Processador Intel Core i7-14700, 20-Core, 28-Threads, 5.4GHz, LGA1700',
+      brand: 'Intel',
+      category: 'cpu',
+      department: 'hardware',
+      subtags: ['cpu', 'hardware'],
+      categoryLabel: 'Processadores',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: '10% OFF', type: 'discount' },
+      rating: 4.9,
+      reviews: 129,
+      oldPrice: 2599.90,
+      pixPrice: 2299.90,
+      installmentPrice: 225.48,
+      installments: 12,
+      sku: 'BX8071514700',
+      stock: 18,
+      image: 'assets/pichau/cpu_intel_i7.webp',
+      pichauUrl: 'https://www.pichau.com.br/processador-intel-core-i7-14700-20-core-28-threads-2-1ghz-5-4ghz-turbo-cache-33mb-lga1700-bx8071514700',
+      specs: [
+        '20 Núcleos (8 P-Cores + 12 E-Cores) / 28 Threads',
+        'Turbo Boost até 5.4GHz • 33MB Intel Smart Cache',
+        'Compatível com DDR5 e DDR4 • Socket LGA1700',
+        'Ideal para games, streaming e produtividade pesada'
+      ]
+    },
+    {
+      id: 'amd-ryzen-5-7600',
+      title: 'Processador AMD Ryzen 5 7600, 6-Core, 12-Threads, 5.1GHz, AM5',
+      brand: 'AMD',
+      category: 'cpu',
+      department: 'hardware',
+      subtags: ['cpu', 'hardware', 'ofertas'],
+      categoryLabel: 'Processadores',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'Custo-Benefício', type: 'bestseller' },
+      rating: 4.9,
+      reviews: 274,
+      oldPrice: 1599.90,
+      pixPrice: 1299.90,
+      installmentPrice: 127.44,
+      installments: 12,
+      sku: '100-100001015BOX',
+      stock: 41,
+      image: 'assets/pichau/cpu_ryzen5.webp',
+      pichauUrl: 'https://www.pichau.com.br/hardware/processadores/amd',
+      specs: [
+        '6 Núcleos / 12 Threads • Arquitetura Zen 4 AM5',
+        'Clock Boost de até 5.1GHz • TDP eficiente de 65W',
+        'Suporte nativo a DDR5 e PCIe 5.0',
+        'Acompanha cooler Wraith Stealth na caixa'
+      ]
+    },
+    {
+      id: 'mobo-asus-tuf-b650m-wifi',
+      title: 'Placa-Mãe ASUS TUF Gaming B650M-E WIFI, DDR5, Socket AM5, M-ATX',
+      brand: 'ASUS',
+      category: 'mobo',
+      department: 'hardware',
+      subtags: ['mobo', 'hardware'],
+      categoryLabel: 'Placas-Mãe',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Wi-Fi 6', type: 'shipping' },
+      rating: 4.9,
+      reviews: 156,
+      oldPrice: 1549.90,
+      pixPrice: 1299.90,
+      installmentPrice: 127.44,
+      installments: 12,
+      sku: 'TUF-GAMING-B650M-E-WIFI',
+      stock: 19,
+      image: 'assets/pichau/mobo_asus_b650m.webp',
+      pichauUrl: 'https://www.pichau.com.br/placa-mae-asus-tuf-gaming-b650m-e-wifi-ddr5-socket-amd-am5-m-atx-chipset-amd-b650-tuf-gaming-b650m-e-wifi',
+      specs: [
+        'Socket AMD AM5 pronto para Ryzen 7000 e 9000',
+        '4x Slots DDR5 até 192GB • Suporte M.2 PCIe 5.0',
+        'Wi-Fi 6 integrado + Ethernet 2.5Gb Realtek',
+        'Componentes de grau militar TUF e dissipadores VRM'
+      ]
+    },
+    {
+      id: 'mobo-gigabyte-b760m-wifi',
+      title: 'Placa-Mãe Gigabyte B760M Gaming AC, Wi-Fi, DDR5, LGA1700',
+      brand: 'Gigabyte',
+      category: 'mobo',
+      department: 'hardware',
+      subtags: ['mobo', 'hardware'],
+      categoryLabel: 'Placas-Mãe',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'Oferta', type: 'offer' },
+      rating: 4.7,
+      reviews: 82,
+      oldPrice: 1299.90,
+      pixPrice: 1049.90,
+      installmentPrice: 102.93,
+      installments: 12,
+      sku: 'B760M-GAMING-AC',
+      stock: 16,
+      image: 'assets/pichau/mobo_giga_b760m.webp',
+      pichauUrl: 'https://www.pichau.com.br/placa-mae-gigabyte-b760m-gaming-ac-wifi-ddr5-lga1700-atx-socket-intel-b760m-b760m-gaming-ac',
+      specs: [
+        'Socket Intel LGA1700 (12ª, 13ª e 14ª Geração)',
+        'Suporte a memórias DDR5 XMP e 2x M.2 NVMe PCIe 4.0',
+        'Wi-Fi + Bluetooth integrados + LAN 2.5GbE',
+        'VRM digital híbrido 6+2+1 fases com dissipador estendido'
+      ]
+    },
+    {
+      id: 'memoria-tforce-delta-ddr5-32gb',
+      title: 'Memória Team Group T-Force Delta RGB, 32GB DDR5, 6000MHz, Preta',
+      brand: 'Team Group',
+      category: 'ram',
+      department: 'hardware',
+      subtags: ['ram', 'hardware', 'ofertas'],
+      categoryLabel: 'Memórias RAM',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: '18% OFF', type: 'discount' },
+      rating: 4.9,
+      reviews: 112,
+      oldPrice: 1099.90,
+      pixPrice: 879.90,
+      installmentPrice: 86.26,
+      installments: 12,
+      sku: 'FF7D532G6000HC38J01',
+      stock: 27,
+      image: 'assets/pichau/ram_delta_ddr5.webp',
+      pichauUrl: 'https://www.pichau.com.br/memoria-team-group-delta-a-rgb-32gb-1x32gb-ddr5-6000mhz-cl38-preto-ff7d532g6000hc38j01',
+      specs: [
+        '32GB DDR5 6000MHz com suporte a AMD EXPO e Intel XMP 3.0',
+        'Iluminação RGB ultra-ampla de 120° sincronizável',
+        'PMIC integrado com dissipação térmica otimizada',
+        'Modelo oficial FF7D532G6000HC38J01'
+      ]
+    },
+    {
+      id: 'ssd-kingston-nv2-1tb',
+      title: 'SSD Kingston NV2, 1TB, M.2 2280, PCIe 4.0 NVMe, Leitura 3500MB/s',
+      brand: 'Kingston',
+      category: 'ssd',
+      department: 'hardware',
+      subtags: ['ssd', 'hardware'],
+      categoryLabel: 'SSDs & Armazenamento',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'Mais Vendido', type: 'bestseller' },
+      rating: 4.9,
+      reviews: 498,
+      oldPrice: 499.90,
+      pixPrice: 389.90,
+      installmentPrice: 38.22,
+      installments: 12,
+      sku: 'SNV2S-1000G',
+      stock: 85,
+      image: 'assets/pichau/ssd_kingston_nv2.webp',
+      pichauUrl: 'https://www.pichau.com.br/ssd-kingston-nv2-1tb-m-2-2280-pcie-nvme-leitura-3500mb-s-gravacao-2100mb-s-snv2s-1000g',
+      specs: [
+        'Capacidade 1TB no formato compacto M.2 2280',
+        'Interface NVMe PCIe 4.0 x4 com leitura até 3.500 MB/s',
+        'Baixo consumo de energia e aquecimento reduzido',
+        'Garantia oficial Kingston de 36 meses'
+      ]
+    },
+    {
+      id: 'cooler-pichau-aqua-240x',
+      title: 'Water Cooler Pichau Aqua 240X, ARGB, 240mm, Preto',
+      brand: 'Pichau',
+      category: 'cooler',
+      department: 'hardware',
+      subtags: ['cooler', 'hardware', 'ofertas'],
+      categoryLabel: 'Coolers & Water Coolers',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'Oferta', type: 'offer' },
+      rating: 4.8,
+      reviews: 134,
+      oldPrice: 349.90,
+      pixPrice: 259.90,
+      installmentPrice: 25.48,
+      installments: 12,
+      sku: 'PCH-AQA240X-BK01',
+      stock: 33,
+      image: 'assets/pichau/cooler_aqua_240.webp',
+      pichauUrl: 'https://www.pichau.com.br/water-cooler-pichau-aqua-240x-argb-240mm-preto-pch-aqa240x-bk01',
+      specs: [
+        'Radiador 240mm com 2x Ventoinhas ARGB 120mm (76 CFM)',
+        'Bomba silenciosa de 2600 RPM • Tubos trançados 400mm',
+        'Compatível com Intel LGA1700 e AMD AM4 / AM5',
+        'Excelente eficiência térmica para setups intermediários e high-end'
+      ]
+    },
+    {
+      id: 'cooler-pichau-aqua-360x-lcd',
+      title: 'Water Cooler Pichau Aqua 360X P1 Black, 360mm, ARGB, Display LCD',
+      brand: 'Pichau',
+      category: 'cooler',
+      department: 'hardware',
+      subtags: ['cooler', 'hardware'],
+      categoryLabel: 'Coolers & Water Coolers',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Display LCD', type: 'discount' },
+      rating: 4.9,
+      reviews: 64,
+      oldPrice: 799.90,
+      pixPrice: 649.90,
+      installmentPrice: 63.71,
+      installments: 12,
+      sku: 'PG-AQ360X-BLK01',
+      stock: 12,
+      image: 'assets/pichau/cooler_aqua_360.webp',
+      pichauUrl: 'https://www.pichau.com.br/water-cooler-pichau-aqua-360x-p1-black-edition-360mm-argb-display-lcd-customizavel-pg-aq360x-blk01',
+      specs: [
+        'Display LCD customizável na bomba (temperatura, GIFs e imagens)',
+        'Radiador 360mm com base 100% cobre para TDP até 300W',
+        '3x Fans ARGB de alto fluxo com rolamento hidráulico',
+        'Compatível com AM5 / AM4 e Intel LGA1700'
+      ]
+    },
+    {
+      id: 'fonte-pichau-nidus-850w-gold',
+      title: 'Fonte Pichau Nidus 850W, PCIe 5.0, Full Modular, 80 Plus Cybenetics Gold',
+      brand: 'Pichau',
+      category: 'psu',
+      department: 'hardware',
+      subtags: ['psu', 'hardware'],
+      categoryLabel: 'Fontes de Alimentação',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: '80+ Gold', type: 'shipping' },
+      rating: 4.9,
+      reviews: 178,
+      oldPrice: 749.90,
+      pixPrice: 579.90,
+      installmentPrice: 56.85,
+      installments: 12,
+      sku: 'PG-8501-BR',
+      stock: 25,
+      image: 'assets/pichau/psu_nidus_850w.webp',
+      pichauUrl: 'https://www.pichau.com.br/fonte-pichau-nidus-850w-pcie-5-0-full-modular-80-plus-cybenetics-gold-pg-8501-br',
+      specs: [
+        'Potência real 850W • Certificação 80 Plus & Cybenetics Gold',
+        'Conector nativo 12VHPWR PCIe 5.0 para GPUs RTX Série 40/50',
+        'Cabeamento 100% Full Modular • Capacitores japoneses',
+        'Proteções completas OVP, UVP, OCP, OPP, SCP e OTP'
+      ]
+    },
+
+    // --- Notebooks, Periféricos, Cadeiras, Monitores e PCs ---
     {
       id: 'notebook-gamer-pichau-rtx4060',
       title: 'Notebook Gamer Avell Storm 15.6" QHD 165Hz, Core i7, RTX 4060',
+      brand: 'Avell',
       category: 'notebooks',
+      department: 'notebooks',
+      subtags: ['notebooks'],
       categoryLabel: 'Notebooks',
       dailyDeal: false,
+      freeShipping: true,
       badge: { text: '12% OFF', type: 'discount' },
       rating: 4.8,
       reviews: 54,
@@ -108,6 +510,8 @@ window.PICHAU_DATA = {
       pixPrice: 6499.90,
       installmentPrice: 637.24,
       installments: 12,
+      sku: 'AVL-STORM-590',
+      stock: 7,
       image: 'assets/pichau/notebook_gamer.webp',
       pichauUrl: 'https://www.pichau.com.br/notebooks/notebook-gamer',
       specs: [
@@ -120,9 +524,13 @@ window.PICHAU_DATA = {
     {
       id: 'teclado-pichau-aurum-v100',
       title: 'Teclado Mecânico Pichau Aurum V100, RGB, Switch Huano Vermelho',
+      brand: 'Pichau',
       category: 'peripherals',
+      department: 'peripherals',
+      subtags: ['peripherals', 'keyboard'],
       categoryLabel: 'Periféricos',
       dailyDeal: false,
+      freeShipping: true,
       badge: { text: 'Frete Grátis', type: 'shipping' },
       rating: 4.9,
       reviews: 218,
@@ -130,6 +538,8 @@ window.PICHAU_DATA = {
       pixPrice: 329.90,
       installmentPrice: 32.34,
       installments: 12,
+      sku: 'PG-ARM-RGB01',
+      stock: 46,
       image: 'assets/pichau/keyboard_aurum.webp',
       pichauUrl: 'https://www.pichau.com.br/teclado-mecanico-pichau-aurum-v100-rgb-switch-huano-vermelho-preto-pg-arm-rgb01',
       specs: [
@@ -140,11 +550,43 @@ window.PICHAU_DATA = {
       ]
     },
     {
-      id: 'headset-pichau-atria-p852',
-      title: 'Headset Gamer Pichau P852 Atria, Drivers 53mm, Microfone Removível',
+      id: 'mouse-logitech-gpro-superlight-2',
+      title: 'Mouse Gamer Logitech G Pro X Superlight 2, 32000 DPI, Wireless, Preto',
+      brand: 'Logitech',
       category: 'peripherals',
+      department: 'peripherals',
+      subtags: ['peripherals', 'mouse', 'ofertas'],
       categoryLabel: 'Periféricos',
       dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Pro eSports', type: 'bestseller' },
+      rating: 5.0,
+      reviews: 342,
+      oldPrice: 999.90,
+      pixPrice: 789.90,
+      installmentPrice: 77.44,
+      installments: 12,
+      sku: '910-006629',
+      stock: 21,
+      image: 'assets/pichau/mouse_gpro_superlight.webp',
+      pichauUrl: 'https://www.pichau.com.br/mouse-gamer-logitech-g-pro-x-superlight-2-32000dpi-5-botoes-wireless-preto-910-006629',
+      specs: [
+        'Sensor HERO 2 de 32.000 DPI e peso ultraleve de apenas 60g',
+        'Switches óptico-mecânicos híbridos LIGHTFORCE',
+        'Tecnologia Wireless LIGHTSPEED com polling até 4KHz',
+        'Autonomia de até 95 horas de bateria com recarga USB-C'
+      ]
+    },
+    {
+      id: 'headset-pichau-atria-p852',
+      title: 'Headset Gamer Pichau P852 Atria, Drivers 53mm, Microfone Removível',
+      brand: 'Pichau',
+      category: 'peripherals',
+      department: 'peripherals',
+      subtags: ['peripherals', 'headset'],
+      categoryLabel: 'Periféricos',
+      dailyDeal: false,
+      freeShipping: false,
       badge: { text: 'Oferta', type: 'offer' },
       rating: 4.8,
       reviews: 142,
@@ -152,6 +594,8 @@ window.PICHAU_DATA = {
       pixPrice: 279.90,
       installmentPrice: 27.44,
       installments: 12,
+      sku: 'PGH-P852ATR-BLK',
+      stock: 52,
       image: 'assets/pichau/headset_atria.webp',
       pichauUrl: 'https://www.pichau.com.br/headset-gamer-pichau-p852-atria-driver-53mm-microfone-removivel-p3-e-p2-com-earpads-extras-preto-pgh-p852atr-blk',
       specs: [
@@ -164,9 +608,13 @@ window.PICHAU_DATA = {
     {
       id: 'cadeira-pichau-omega-s',
       title: 'Cadeira Gamer Pichau Omega S, Espuma Moldada, Preta e Vermelha',
+      brand: 'Pichau',
       category: 'chairs',
+      department: 'chairs',
+      subtags: ['chairs'],
       categoryLabel: 'Cadeiras Gamer',
       dailyDeal: false,
+      freeShipping: true,
       badge: { text: 'Mais Vendido', type: 'bestseller' },
       rating: 4.9,
       reviews: 289,
@@ -174,6 +622,8 @@ window.PICHAU_DATA = {
       pixPrice: 1349.90,
       installmentPrice: 132.34,
       installments: 12,
+      sku: 'PG-OMGS-BR01',
+      stock: 15,
       image: 'assets/pichau/chair_omega_s.webp',
       pichauUrl: 'https://www.pichau.com.br/cadeira-gamer-pichau-omega-s-espuma-moldada-braco-3d-preta-e-vermelha-pg-omgs-br01',
       specs: [
@@ -184,55 +634,15 @@ window.PICHAU_DATA = {
       ]
     },
     {
-      id: 'memoria-tforce-delta-ddr5-32gb',
-      title: 'Memória Team Group T-Force Delta RGB, 32GB DDR5, 6000MHz, Preta',
-      category: 'cpu',
-      categoryLabel: 'Processadores',
-      dailyDeal: false,
-      badge: { text: '18% OFF', type: 'discount' },
-      rating: 4.9,
-      reviews: 112,
-      oldPrice: 1099.90,
-      pixPrice: 879.90,
-      installmentPrice: 86.26,
-      installments: 12,
-      image: 'assets/pichau/ram_delta_ddr5.webp',
-      pichauUrl: 'https://www.pichau.com.br/memoria-team-group-delta-a-rgb-32gb-1x32gb-ddr5-6000mhz-cl38-preto-ff7d532g6000hc38j01',
-      specs: [
-        '32GB DDR5 6000MHz com suporte a AMD EXPO e Intel XMP 3.0',
-        'Iluminação RGB ultra-ampla de 120° sincronizável',
-        'PMIC integrado com dissipação térmica otimizada',
-        'Modelo oficial FF7D532G6000HC38J01'
-      ]
-    },
-    {
-      id: 'asus-dual-rtx-4070-ti-super',
-      title: 'Placa de Vídeo ASUS GeForce RTX 4070 Ti Super Dual OC 16GB',
-      category: 'gpu',
-      categoryLabel: 'Placas de Vídeo',
-      dailyDeal: false,
-      badge: { text: 'Oferta', type: 'offer' },
-      rating: 4.8,
-      reviews: 163,
-      oldPrice: 5799.90,
-      pixPrice: 4899.90,
-      installmentPrice: 480.38,
-      installments: 12,
-      image: 'assets/pichau/gpu_dual_4070tis.webp',
-      pichauUrl: 'https://www.pichau.com.br/placa-de-video-asus-geforce-rtx-4070-ti-super-dual-oc-edition-16gb-gddr6x-256-bit-dual-rtx4070tis-o16g',
-      specs: [
-        '16GB GDDR6X 256-bit • Clock Boost até 2655 MHz (Modo OC)',
-        'Ventoinhas Axial-tech duplas com design de 2.56 slots',
-        'NVIDIA DLSS 3 com Frame Generation e Ray Tracing Gen 3',
-        '1x HDMI 2.1a + 3x DisplayPort 1.4a'
-      ]
-    },
-    {
       id: 'pc-pichau-arena-ryzen7',
       title: 'PC Gamer Pichau Arena, Ryzen 7 7800X3D, RTX 4060 Ti, 32GB DDR5',
+      brand: 'Pichau',
       category: 'pcs',
+      department: 'pcs',
+      subtags: ['pcs', 'pcs-pro'],
       categoryLabel: 'PCs Prontos',
       dailyDeal: false,
+      freeShipping: true,
       badge: { text: 'Frete Grátis', type: 'shipping' },
       rating: 4.8,
       reviews: 88,
@@ -240,6 +650,8 @@ window.PICHAU_DATA = {
       pixPrice: 6899.90,
       installmentPrice: 676.46,
       installments: 12,
+      sku: 'PCH-ARENA-7800X3D',
+      stock: 6,
       image: 'assets/pichau/pc_arena.webp',
       pichauUrl: 'https://www.pichau.com.br/pc-gamer-pichau-arena-amd-ryzen-7-7800x3d-geforce-rtx-5070-12gb-32gb-ddr5-ssd-m-2-1tb-68503',
       specs: [
@@ -252,9 +664,13 @@ window.PICHAU_DATA = {
     {
       id: 'monitor-pichau-centauri-pro-240',
       title: 'Monitor Gamer Pichau Centauri Pulse Pro 27", IPS, 2K, 240Hz, 1ms',
+      brand: 'Pichau',
       category: 'monitors',
+      department: 'monitors',
+      subtags: ['monitors', 'ofertas'],
       categoryLabel: 'Monitores',
       dailyDeal: false,
+      freeShipping: true,
       badge: { text: '15% OFF', type: 'discount' },
       rating: 4.9,
       reviews: 73,
@@ -262,6 +678,8 @@ window.PICHAU_DATA = {
       pixPrice: 1899.90,
       installmentPrice: 186.26,
       installments: 12,
+      sku: 'PG-CTPROS27-BL01',
+      stock: 17,
       image: 'assets/pichau/monitor_centauri_240.webp',
       pichauUrl: 'https://www.pichau.com.br/monitor-gamer-pichau-centauri-pulse-pro-27-27-pol-ips-2k-1ms-240hz-freesync-hdmi-dp-pg-ctpros27-bl01',
       specs: [
@@ -269,6 +687,241 @@ window.PICHAU_DATA = {
         'Compatível com FreeSync e G-Sync • Entradas HDMI e DisplayPort',
         'Low Blue Light e Flicker-Free para máximo conforto ocular',
         'Modelo oficial Pichau PG-CTPROS27-BL01'
+      ]
+    }
+  ],
+
+  // 8-Step Full "Monte Seu PC" Configurator Data with Socket & Wattage Rules
+  pcBuilderSteps: [
+    {
+      key: 'cpu',
+      title: 'Processador',
+      subtitle: 'Escolha o cérebro do seu PC. A placa-mãe será filtrada automaticamente pelo socket compatível.',
+      required: true,
+      items: [
+        {
+          id: 'b-cpu-7600',
+          title: 'AMD Ryzen 5 7600 (6C/12T, 5.1GHz)',
+          brand: 'AMD',
+          socket: 'AM5',
+          watts: 65,
+          spec: 'Socket AM5 • 65W • DDR5',
+          pixPrice: 1299.90,
+          image: 'assets/pichau/cpu_ryzen5.webp'
+        },
+        {
+          id: 'b-cpu-7800x3d',
+          title: 'AMD Ryzen 7 7800X3D (8C/16T, 3D V-Cache)',
+          brand: 'AMD',
+          socket: 'AM5',
+          watts: 120,
+          spec: 'Socket AM5 • 120W • 104MB Cache',
+          pixPrice: 2699.90,
+          image: 'assets/pichau/cpu_ryzen7_7800x3d.webp'
+        },
+        {
+          id: 'b-cpu-14700',
+          title: 'Intel Core i7-14700 (20C/28T, 5.4GHz)',
+          brand: 'Intel',
+          socket: 'LGA1700',
+          watts: 145,
+          spec: 'Socket LGA1700 • 20 Núcleos • DDR5',
+          pixPrice: 2299.90,
+          image: 'assets/pichau/cpu_intel_i7.webp'
+        }
+      ]
+    },
+    {
+      key: 'mobo',
+      title: 'Placa-Mãe',
+      subtitle: 'Exibindo apenas placas-mãe 100% compatíveis com o processador escolhido.',
+      required: true,
+      items: [
+        {
+          id: 'b-mobo-b650m',
+          title: 'ASUS TUF Gaming B650M-E WIFI, DDR5, AM5',
+          brand: 'ASUS',
+          socket: 'AM5',
+          watts: 35,
+          spec: 'AM5 • DDR5 • Wi-Fi 6 • PCIe 5.0 M.2',
+          pixPrice: 1299.90,
+          image: 'assets/pichau/mobo_asus_b650m.webp'
+        },
+        {
+          id: 'b-mobo-b760m',
+          title: 'Gigabyte B760M Gaming AC, Wi-Fi, DDR5, LGA1700',
+          brand: 'Gigabyte',
+          socket: 'LGA1700',
+          watts: 35,
+          spec: 'LGA1700 • DDR5 • Wi-Fi • 2x M.2 NVMe',
+          pixPrice: 1049.90,
+          image: 'assets/pichau/mobo_giga_b760m.webp'
+        }
+      ]
+    },
+    {
+      key: 'ram',
+      title: 'Memória RAM',
+      subtitle: 'Módulos DDR5 de alta frequência otimizados para jogos e multitarefa.',
+      required: true,
+      items: [
+        {
+          id: 'b-ram-16gb',
+          title: 'Team Group T-Force Delta RGB 16GB DDR5 6000MHz',
+          brand: 'Team Group',
+          watts: 10,
+          spec: '16GB DDR5 • 6000MHz • EXPO/XMP',
+          pixPrice: 489.90,
+          image: 'assets/pichau/ram_delta_ddr5.webp'
+        },
+        {
+          id: 'b-ram-32gb',
+          title: 'Team Group T-Force Delta RGB 32GB DDR5 6000MHz',
+          brand: 'Team Group',
+          watts: 15,
+          spec: '32GB DDR5 • 6000MHz • RGB 120°',
+          pixPrice: 879.90,
+          image: 'assets/pichau/ram_delta_ddr5.webp'
+        },
+        {
+          id: 'b-ram-64gb',
+          title: 'Kit 64GB (2x32GB) T-Force Delta RGB DDR5 6000MHz',
+          brand: 'Team Group',
+          watts: 22,
+          spec: '64GB Dual Channel • 6000MHz • Workstation/4K',
+          pixPrice: 1699.90,
+          image: 'assets/pichau/ram_delta_ddr5.webp'
+        }
+      ]
+    },
+    {
+      key: 'gpu',
+      title: 'Placa de Vídeo',
+      subtitle: 'Defina o poder gráfico em Full HD, 1440p QHD ou 4K com Ray Tracing e DLSS 3.',
+      required: true,
+      items: [
+        {
+          id: 'b-gpu-4070tis-dual',
+          title: 'ASUS GeForce RTX 4070 Ti Super Dual OC 16GB',
+          brand: 'ASUS',
+          watts: 285,
+          spec: '16GB GDDR6X • 256-bit • DLSS 3.5',
+          pixPrice: 4899.90,
+          image: 'assets/pichau/gpu_dual_4070tis.webp'
+        },
+        {
+          id: 'b-gpu-4070tis-proart',
+          title: 'ASUS ProArt GeForce RTX 4070 Ti Super OC 16GB',
+          brand: 'ASUS',
+          watts: 285,
+          spec: '16GB GDDR6X • Triple Fan Axial-tech',
+          pixPrice: 5299.90,
+          image: 'assets/pichau/gpu_proart_4070tis.webp'
+        }
+      ]
+    },
+    {
+      key: 'ssd',
+      title: 'Armazenamento',
+      subtitle: 'Carregamentos instantâneos com SSDs M.2 NVMe PCIe 4.0.',
+      required: true,
+      items: [
+        {
+          id: 'b-ssd-1tb',
+          title: 'SSD Kingston NV2 1TB M.2 2280 PCIe 4.0 NVMe',
+          brand: 'Kingston',
+          watts: 5,
+          spec: '1TB • Leitura 3500MB/s • M.2 2280',
+          pixPrice: 389.90,
+          image: 'assets/pichau/ssd_kingston_nv2.webp'
+        },
+        {
+          id: 'b-ssd-2tb',
+          title: 'SSD Kingston NV2 2TB M.2 2280 PCIe 4.0 NVMe',
+          brand: 'Kingston',
+          watts: 6,
+          spec: '2TB • Leitura 3500MB/s • Espaço Amplo',
+          pixPrice: 749.90,
+          image: 'assets/pichau/ssd_kingston_nv2.webp'
+        }
+      ]
+    },
+    {
+      key: 'cooler',
+      title: 'Refrigeração',
+      subtitle: 'Mantenha o processador frio e silencioso sob carga máxima.',
+      required: true,
+      items: [
+        {
+          id: 'b-cooler-240',
+          title: 'Water Cooler Pichau Aqua 240X ARGB 240mm',
+          brand: 'Pichau',
+          watts: 12,
+          spec: '240mm • 2x Fans ARGB • TDP 250W',
+          pixPrice: 259.90,
+          image: 'assets/pichau/cooler_aqua_240.webp'
+        },
+        {
+          id: 'b-cooler-360',
+          title: 'Water Cooler Pichau Aqua 360X P1 Display LCD 360mm',
+          brand: 'Pichau',
+          watts: 18,
+          spec: '360mm • Tela LCD Custom • TDP 300W',
+          pixPrice: 649.90,
+          image: 'assets/pichau/cooler_aqua_360.webp'
+        }
+      ]
+    },
+    {
+      key: 'psu',
+      title: 'Fonte',
+      subtitle: 'Energia estável com certificação 80 Plus e folga segura para upgrades.',
+      required: true,
+      items: [
+        {
+          id: 'b-psu-650',
+          title: 'Fonte Pichau Nidus 650L 650W 80 Plus Bronze',
+          brand: 'Pichau',
+          capacityWatts: 650,
+          spec: '650W Reais • 80 Plus Bronze • PFC Ativo',
+          pixPrice: 319.90,
+          image: 'assets/pichau/psu_nidus_850w.webp'
+        },
+        {
+          id: 'b-psu-850',
+          title: 'Fonte Pichau Nidus 850W PCIe 5.0 Full Modular 80+ Gold',
+          brand: 'Pichau',
+          capacityWatts: 850,
+          spec: '850W • Cybenetics Gold • Cabo 12VHPWR',
+          pixPrice: 579.90,
+          image: 'assets/pichau/psu_nidus_850w.webp'
+        }
+      ]
+    },
+    {
+      key: 'case',
+      title: 'Gabinete',
+      subtitle: 'Design com vidro temperado, alto fluxo de ar e espaço para cable management.',
+      required: true,
+      items: [
+        {
+          id: 'b-case-arena',
+          title: 'Gabinete Gamer Pichau Seraph Arena RGB',
+          brand: 'Pichau',
+          watts: 10,
+          spec: 'Mid-Tower • Fans RGB • Vidro Temperado',
+          pixPrice: 379.90,
+          image: 'assets/pichau/pc_arena.webp'
+        },
+        {
+          id: 'b-case-cv450',
+          title: 'Gabinete Gamer Pichau Aquário CV450 Panorâmico ARGB',
+          brand: 'Pichau',
+          watts: 15,
+          spec: 'Panorâmico Dual Glass • Suporta WC 360mm',
+          pixPrice: 449.90,
+          image: 'assets/pichau/pc_cv450.webp'
+        }
       ]
     }
   ],
@@ -281,7 +934,7 @@ window.PICHAU_DATA = {
       cpu: 'AMD Ryzen 5 7600 (AM5)',
       gpu: 'GeForce RTX 4060 8GB',
       ram: '16GB DDR5 5600MHz + SSD NVMe 1TB',
-      cooling: 'Air Cooler Tower ARGB + Fonte 650W 80+',
+      cooling: 'Water Cooler Aqua 240X + Fonte 650W',
       pixPrice: 4699.90,
       image: 'assets/pichau/pc_arena.webp'
     },
@@ -292,7 +945,7 @@ window.PICHAU_DATA = {
       cpu: 'AMD Ryzen 7 7800X3D (3D V-Cache)',
       gpu: 'ASUS ProArt RTX 4070 Ti Super 16GB',
       ram: '32GB DDR5 6000MHz + SSD NVMe 2TB',
-      cooling: 'Water Cooler 240mm + Fonte 850W Gold',
+      cooling: 'Water Cooler Aqua 240X + Nidus 850W Gold',
       pixPrice: 9899.90,
       image: 'assets/pichau/pc_cv450.webp'
     },
@@ -300,33 +953,12 @@ window.PICHAU_DATA = {
       id: 'preset-high',
       name: 'Pichau Titan 4K Flagship',
       fps: '120+ FPS em 4K Ray Tracing',
-      cpu: 'AMD Ryzen 9 7950X3D (16 Núcleos)',
-      gpu: 'GeForce RTX 4080 Super 16GB OC',
-      ram: '64GB DDR5 6000MHz + SSD NVMe 2TB Gen4',
-      cooling: 'Water Cooler 360mm + Fonte 1000W Platinum',
-      pixPrice: 14999.90,
+      cpu: 'Intel Core i7-14700 (20 Núcleos)',
+      gpu: 'ASUS ProArt RTX 4070 Ti Super OC 16GB',
+      ram: '64GB DDR5 6000MHz + SSD NVMe 2TB',
+      cooling: 'Water Cooler Aqua 360X LCD + Nidus 850W Gold',
+      pixPrice: 12499.90,
       image: 'assets/pichau/pc_cv450.webp'
     }
-  },
-
-  builderOptions: {
-    cpu: [
-      { label: 'AMD Ryzen 5 7600 (6C/12T, AM5)', price: 1299.90 },
-      { label: 'Intel Core i7-14700F (20C/28T)', price: 2199.90 },
-      { label: 'AMD Ryzen 7 7800X3D (3D V-Cache)', price: 2699.90 }
-    ],
-    gpu: [
-      { label: 'GeForce RTX 4060 8GB GDDR6', price: 1999.90 },
-      { label: 'ASUS GeForce RTX 4070 Ti Super Dual OC 16GB', price: 4899.90 },
-      { label: 'ASUS ProArt GeForce RTX 4070 Ti Super OC 16GB', price: 5299.90 }
-    ],
-    ram: [
-      { label: '16GB DDR5 5600MHz + SSD NVMe 1TB', price: 799.90 },
-      { label: '32GB Team Group T-Force Delta RGB DDR5 + SSD NVMe 2TB', price: 1599.90 }
-    ],
-    casePsu: [
-      { label: 'Gabinete Pichau Seraph + Fonte 650W 80+ Bronze', price: 589.90 },
-      { label: 'Gabinete Pichau Aquário CV450 + Water Cooler 240mm + 850W Gold', price: 1199.90 }
-    ]
   }
 };
