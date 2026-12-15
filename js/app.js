@@ -418,12 +418,17 @@
             </div>
             <div class="product-card__installments">ou ${p.installments}x de ${formatBRL(p.installmentPrice)} sem juros • Entrega para ${state.location.city} em 2 a 4 dias úteis</div>
           </div>
-          <div style="display: flex; gap: 10px;">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button type="button" class="btn-primary" style="flex: 1;" data-add-cart="${p.id}">Adicionar ao Carrinho</button>
             <button type="button" class="btn-secondary" data-toggle-fav="${p.id}">
               ${state.favorites.has(p.id) ? 'Favoritado ♥' : 'Favoritar'}
             </button>
           </div>
+          ${
+            p.pichauUrl
+              ? `<a href="${p.pichauUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12.5px; color: var(--text-secondary);">Ver página oficial na Pichau ↗</a>`
+              : ''
+          }
         </div>
       </div>
     `;
@@ -500,7 +505,7 @@
         id: `custom-pc-${Date.now()}`,
         title: `PC Custom (${build.cpu.label.split(' (')[0]} + ${build.gpu.label.split(' ')[1] || 'RTX'})`,
         pixPrice: build.totalPix,
-        image: 'assets/pc_apollo.webp'
+        image: 'assets/pichau/pc_cv450.webp'
       });
       closeAllModals();
       openOverlayElement(document.getElementById('cart-drawer'));

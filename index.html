@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pichau — Hardware, PCs Gamer, Periféricos e Monitores</title>
   <meta name="description" content="A nova experiência Pichau: hardware de alta performance, PCs montados sob medida, monitores e periféricos gamer com até 15% de desconto no PIX e envio rápido para todo o Brasil." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d111d'/%3E%3Ctext x='7' y='23' font-family='sans-serif' font-weight='800' font-size='20' fill='%23f8fafc'%3EP%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23e61e3c'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="assets/pichau/pichau-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -52,7 +52,8 @@
   <header class="header">
     <div class="container header__inner">
       <a href="#top" class="brand" aria-label="Pichau — Página Inicial">
-        <span class="brand__wordmark">Pichau</span>
+        <img src="assets/pichau/pichau-logo.svg" alt="" class="brand__mark" width="28" height="28" aria-hidden="true" />
+        <span class="brand__wordmark">PICHAU</span>
       </a>
 
       <!-- Unified Search Bar -->
@@ -234,8 +235,8 @@
               </div>
               <div class="hero-slide__visual">
                 <img
-                  src="assets/hero_setup.webp"
-                  alt="PC Gamer Pichau com iluminação RGB, placa de vídeo RTX e monitor gamer"
+                  src="assets/pichau/hero_pichau_setup.webp"
+                  alt="Setup Gamer Pichau oficial com gabinete RGB, placa de vídeo ASUS RTX 4070 Ti Super e monitor Pichau Centauri"
                   class="hero-slide__img"
                 />
               </div>
@@ -260,9 +261,9 @@
               </div>
               <div class="hero-slide__visual">
                 <img
-                  src="assets/gpu_rtx4070.webp"
-                  alt="Placa de vídeo triple-fan GeForce RTX em estúdio escuro"
-                  class="hero-slide__img"
+                  src="assets/pichau/gpu_proart_4070tis.webp"
+                  alt="Placa de vídeo ASUS ProArt GeForce RTX 4070 Ti Super 16GB"
+                  class="hero-slide__img hero-slide__img--single"
                 />
               </div>
             </article>
@@ -286,9 +287,9 @@
               </div>
               <div class="hero-slide__visual">
                 <img
-                  src="assets/pc_apollo.webp"
-                  alt="Gabinete gamer montado profissionalmente com water cooler e RGB"
-                  class="hero-slide__img"
+                  src="assets/pichau/pc_cv450.webp"
+                  alt="PC Gamer Pichau com water cooler 240mm e fans RGB"
+                  class="hero-slide__img hero-slide__img--single"
                 />
               </div>
             </article>
@@ -371,27 +372,27 @@
       <div class="container">
         <div class="categories-grid" id="quick-categories">
           <button type="button" class="category-chip" data-filter-cat="gpu">
-            <img src="assets/gpu_rtx4070.webp" alt="Placas de Vídeo" class="category-chip__img" />
+            <img src="assets/pichau/gpu_proart_4070tis.webp" alt="Placas de Vídeo" class="category-chip__img" />
             <span class="category-chip__label">Placas de Vídeo</span>
           </button>
           <button type="button" class="category-chip" data-filter-cat="cpu">
-            <img src="assets/cpu_ryzen7.webp" alt="Processadores" class="category-chip__img" />
+            <img src="assets/pichau/cpu_ryzen7_7800x3d.webp" alt="Processadores" class="category-chip__img" />
             <span class="category-chip__label">Processadores</span>
           </button>
           <button type="button" class="category-chip" data-filter-cat="notebooks">
-            <img src="assets/notebook_gamer.webp" alt="Notebooks" class="category-chip__img" />
+            <img src="assets/pichau/notebook_gamer.webp" alt="Notebooks" class="category-chip__img" />
             <span class="category-chip__label">Notebooks</span>
           </button>
           <button type="button" class="category-chip" data-filter-cat="monitors">
-            <img src="assets/monitor_centauri.webp" alt="Monitores" class="category-chip__img" />
+            <img src="assets/pichau/monitor_centauri_165.webp" alt="Monitores" class="category-chip__img" />
             <span class="category-chip__label">Monitores</span>
           </button>
           <button type="button" class="category-chip" data-filter-cat="peripherals">
-            <img src="assets/peripherals_kit.webp" alt="Periféricos" class="category-chip__img" />
+            <img src="assets/pichau/keyboard_aurum.webp" alt="Periféricos" class="category-chip__img" />
             <span class="category-chip__label">Periféricos</span>
           </button>
           <button type="button" class="category-chip" data-filter-cat="pcs">
-            <img src="assets/pc_apollo.webp" alt="PCs Prontos" class="category-chip__img" />
+            <img src="assets/pichau/pc_cv450.webp" alt="PCs Prontos" class="category-chip__img" />
             <span class="category-chip__label">PCs Prontos</span>
           </button>
         </div>
@@ -563,7 +564,10 @@
       </div>
 
       <div class="footer-bottom">
-        <span class="brand__wordmark" style="font-size: 20px;">Pichau</span>
+        <span class="brand">
+          <img src="assets/pichau/pichau-logo.svg" alt="" class="brand__mark" width="22" height="22" style="width: 22px; height: 22px;" aria-hidden="true" />
+          <span class="brand__wordmark" style="font-size: 19px;">PICHAU</span>
+        </span>
         <span>PICHAU INFORMÁTICA • CNPJ 09.376.495/0001-22 • Joinville, SC</span>
         <span>Redesign conceitual focado em hierarquia visual e conforto ocular</span>
       </div>

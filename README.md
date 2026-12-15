@@ -26,7 +26,7 @@ Reimaginação conceitual da homepage da **Pichau**, construída com foco em **h
 ├── js/
 │   ├── data.js         # Catálogo de produtos, ofertas, presets e peças do PC Builder
 │   └── app.js          # Lógica interativa da vitrine, busca, carrinho e configurador
-└── assets/             # Imagens otimizadas em WebP com fundo dark-studio
+└── assets/pichau/      # Logo SVG oficial + fotos oficiais do catálogo Pichau recortadas para dark mode
 ```
 
 ## Como Executar Localmente
