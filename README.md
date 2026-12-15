@@ -1,32 +1,36 @@
-# Pichau — Redesign de UI/UX
+# Pichau — Reimaginação de UI/UX
 
-Reimaginação conceitual da homepage da **Pichau**, construída com foco em **hierarquia visual**, **conforto ocular em dark mode**, **escaneabilidade** e **performance**.
+Reimaginação conceitual completa da loja **Pichau**, construída em **Vanilla HTML, CSS e JavaScript** com foco em **hierarquia visual**, **conforto ocular em Dark Mode & White Mode**, **escaneabilidade de preço PIX** e jornada real de e-commerce de hardware.
+
+**Demo ao vivo (GitHub Pages):** [https://rropelato.github.io/pichau-new-ui-ux/](https://rropelato.github.io/pichau-new-ui-ux/)
+
+> *Nota: Projeto conceitual independente de estudo de UI/UX, sem vínculo comercial com a Pichau Informática.*
 
 ## Principais Evoluções de UI/UX
 
-- **Dark Mode confortável**: substituição do cinza chapado e cards brancos gritantes por superfícies em *midnight slate* (`#0A0D16` / `#121726`) com bordas sutis e fotografia de estúdio escuro integrada.
-- **Hierarquia tipográfica e de preço**: destaque limpo e escaneável para o preço no PIX (verde esmeralda com pill dedicada), preço original riscado discreto e parcelamento em 12x com `tabular-nums`.
-- **Navegação limpa sem poluição**: barra utilitária superior compacta, cabeçalho unificado com busca inteligente e autocomplete em tempo real, e sub-navegação com destaque para o **Monte seu PC**.
-- **Interatividade real de e-commerce**:
-  - Carrossel hero com múltiplos slides e controles de navegação.
-  - Cronômetro ao vivo em **Ofertas do Dia**.
-  - Filtros rápidos por categoria + ordenação no catálogo.
-  - Modal de **Detalhes Rápidos (Quick View)** com especificações técnicas.
-  - **Carrinho lateral (Drawer)** com barra de progresso para Frete Grátis, controle de quantidade, cálculo automático de PIX vs. 12x e cupom funcional (`PICHAU5`).
-  - **Favoritos** sincronizados com badge no cabeçalho.
-  - **Configurador "Monte seu PC"** interativo com presets de performance (1080p, 1440p, 4K) e seleção peça a peça com cálculo em tempo real.
-  - Seletor de **CEP / Localidade** refletido no topo e nos prazos.
+- **Comparativo Interativo "Antes × Depois" (`#/antes-depois`)**: slider interativo comparando a homepage original da Pichau com a reimaginação, acompanhado dos 4 pilares visuais do redesign.
+- **Dark Mode real (*midnight slate*) + White Mode nativo**: alternância instantânea sem flash visual (`data-theme` persistido em `localStorage`), com logo oficial da Pichau adaptada automaticamente para ambos os temas.
+- **Zero quadrados brancos**: todos os 21 produtos oficiais do catálogo Pichau tiveram o fundo branco removido com anti-aliasing suave, integrados em palcos radiais.
+- **Hierarquia tipográfica e de preço**: destaque limpo para o preço no PIX (verde esmeralda com pill dedicada), preço original discreto e parcelamento em 12x com `tabular-nums`.
+- **Navegação multi-página completa (Hash Router)**:
+  - **Menu lateral de Departamentos** com acordeão de subcategorias e contagem real.
+  - **Catálogo por Categoria com Paginação (`#/categoria/<slug>`)**: filtros por departamento, preço no PIX, marca, frete grátis, ofertas, ordenação, alternância grade/lista e paginação real.
+  - **Configurador "Monte Seu PC" (`#/monte-seu-pc`)**: 8 etapas com compatibilidade automática de socket (AM5 / LGA1700), cálculo de consumo estimado em Watts vs. potência da fonte e montagem profissional grátis.
+  - **Página de Produto — PDP (`#/produto/<id>`)**: especificações técnicas, simulador de frete por CEP, link oficial e itens relacionados.
+  - **Checkout (`#/checkout`)**, **Minha Conta (`#/conta`)** e **Rastrear Pedido (`#/rastreio`)**: pedidos concluídos no checkout ficam salvos em `localStorage`, aparecem em **Meus Pedidos** e geram timeline de rastreio interativa (além do código de exemplo `#PCH-2026-8421`).
+  - **Persistência total em `localStorage`**: carrinho, favoritos, cupom (`PICHAU5`), CEP/cidade, peças do Monte Seu PC, pedidos e conta visitante permanecem salvos entre reloads.
+  - **Busca inteligente tolerante a acentos** e modais institucionais funcionais (*Nossas Lojas*, *Atendimento*, *Vendas Corporativas*, *App* e *Garantia/RMA*).
 
 ## Estrutura do Projeto
 
 ```text
-├── index.html          # Estrutura semântica HTML5, modais e drawers
+├── index.html          # Estrutura semântica HTML5, Open Graph / Twitter Card, views e drawers
 ├── css/
-│   └── styles.css      # Design system em Vanilla CSS responsivo
+│   └── styles.css      # Design system responsivo em Vanilla CSS (Dark Mode + White Mode)
 ├── js/
-│   ├── data.js         # Catálogo de produtos, ofertas, presets e peças do PC Builder
-│   └── app.js          # Lógica interativa da vitrine, busca, carrinho e configurador
-└── assets/pichau/      # Logo SVG oficial + fotos oficiais do catálogo Pichau recortadas para dark mode
+│   ├── data.js         # Catálogo oficial de 21 produtos, departamentos, presets e etapas do PC Builder
+│   └── app.js          # Roteador hash, catálogo paginado, Monte Seu PC, conta, rastreio e localStorage
+└── assets/pichau/      # Wordmarks oficiais, fotos recortadas, comparativo Antes × Depois e card OG 1200×630
 ```
 
 ## Como Executar Localmente

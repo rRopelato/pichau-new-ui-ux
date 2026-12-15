@@ -4,7 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pichau — Hardware, PCs Gamer, Periféricos e Monitores</title>
-  <meta name="description" content="A nova experiência Pichau: hardware de alta performance, PCs montados sob medida, monitores e periféricos gamer com até 15% de desconto no PIX e envio rápido para todo o Brasil." />
+  <meta name="description" content="Redesign conceitual de UI/UX da Pichau: hierarquia visual, conforto ocular em White/Dark Mode, catálogo paginado e Monte Seu PC em 8 etapas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pichau — Reimaginação Conceitual de UI/UX" />
+  <meta property="og:description" content="Nova experiência visual para e-commerce de hardware: conforto ocular, White/Dark Mode, filtros avançados e configurador Monte Seu PC." />
+  <meta property="og:url" content="https://rropelato.github.io/pichau-new-ui-ux/" />
+  <meta property="og:image" content="https://rropelato.github.io/pichau-new-ui-ux/assets/pichau/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pichau — Reimaginação Conceitual de UI/UX" />
+  <meta name="twitter:description" content="Hierarquia visual, conforto ocular em White/Dark Mode e configurador Monte Seu PC em 8 etapas." />
+  <meta name="twitter:image" content="https://rropelato.github.io/pichau-new-ui-ux/assets/pichau/og-preview.png" />
   <link rel="icon" type="image/svg+xml" href="assets/pichau/pichau-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,21 +37,28 @@
   <div class="topbar">
     <div class="container topbar__inner">
       <nav class="topbar__group topbar__group--hide-sm" aria-label="Links institucionais">
-        <a href="#footer" class="topbar__link">Nossas Lojas</a>
+        <button type="button" class="topbar__link" data-info-modal="lojas">Nossas Lojas</button>
         <span class="topbar__dot">•</span>
-        <a href="#footer" class="topbar__link">Atendimento</a>
+        <button type="button" class="topbar__link" data-info-modal="atendimento">Atendimento</button>
         <span class="topbar__dot">•</span>
-        <a href="#footer" class="topbar__link" id="track-order-link">Rastrear Pedido</a>
+        <a href="#/rastreio" class="topbar__link" id="track-order-link">Rastrear Pedido</a>
         <span class="topbar__dot">•</span>
-        <button type="button" class="topbar__link" data-open-builder>Monte Seu PC</button>
+        <a href="#/monte-seu-pc" class="topbar__link">Monte Seu PC</a>
         <span class="topbar__dot">•</span>
-        <a href="#footer" class="topbar__link">Baixe o App</a>
+        <button type="button" class="topbar__link" data-info-modal="app">Baixe o App</button>
       </nav>
 
       <div class="topbar__group">
-        <a href="#footer" class="topbar__link topbar__group--hide-sm">Vendas Corporativas</a>
+        <a href="#/antes-depois" class="topbar__pill" id="compare-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M18 8L22 12L18 16"/><path d="M6 8L2 12L6 16"/><line x1="12" y1="3" x2="12" y2="21"/>
+          </svg>
+          Antes × Depois
+        </a>
         <span class="topbar__dot topbar__group--hide-sm">•</span>
-        <a href="#ofertas" class="topbar__link">
+        <button type="button" class="topbar__link topbar__group--hide-sm" data-info-modal="b2b">Vendas Corporativas</button>
+        <span class="topbar__dot topbar__group--hide-sm">•</span>
+        <a href="#/categoria/ofertas" class="topbar__link">
           Ofertas do Dia
           <svg class="topbar__bolt" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>
@@ -109,7 +127,7 @@
 
       <!-- Header Actions -->
       <div class="header__actions">
-        <button type="button" class="header-action" id="account-btn" aria-label="Minha Conta">
+        <a href="#/conta" class="header-action" id="account-btn" aria-label="Minha Conta">
           <span class="header-action__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/>
@@ -118,10 +136,10 @@
             </svg>
           </span>
           <span class="header-action__text header-action__text--hide-sm">
-            <span class="header-action__sub">Olá, entre ou cadastre-se</span>
-            <span class="header-action__main">Minha Conta</span>
+            <span class="header-action__sub" id="header-account-sub">Olá, entre ou cadastre-se</span>
+            <span class="header-action__main" id="header-account-main">Minha Conta</span>
           </span>
-        </button>
+        </a>
 
         <button type="button" class="header-action" id="open-favorites-btn" aria-label="Abrir favoritos">
           <span class="header-action__icon">
@@ -561,6 +579,21 @@
     <div id="view-checkout" class="page-view" aria-label="Finalizar Pedido">
       <div class="container page-shell" id="checkout-page-root"></div>
     </div>
+
+    <!-- VIEW: Interactive Before / After Case Study Page -->
+    <div id="view-compare" class="page-view" aria-label="Comparativo Antes e Depois">
+      <div class="container page-shell" id="compare-page-root"></div>
+    </div>
+
+    <!-- VIEW: Minha Conta (Demo Login, Orders, Favorites, Address) -->
+    <div id="view-account" class="page-view" aria-label="Minha Conta">
+      <div class="container page-shell" id="account-page-root"></div>
+    </div>
+
+    <!-- VIEW: Rastrear Pedido (Interactive Timeline) -->
+    <div id="view-tracking" class="page-view" aria-label="Rastrear Pedido">
+      <div class="container page-shell" id="tracking-page-root"></div>
+    </div>
   </main>
 
   <!-- 11. Structured Footer -->
@@ -593,18 +626,19 @@
         <div>
           <h4 class="footer-col__title">Institucional</h4>
           <ul class="footer-col__list">
-            <li><a href="#/" class="footer-col__link">Sobre a Pichau</a></li>
-            <li><a href="#/" class="footer-col__link">Nossas Lojas Físicas</a></li>
-            <li><a href="#/" class="footer-col__link">Política de Garantia e RMA</a></li>
-            <li><a href="#/" class="footer-col__link">Política de Privacidade</a></li>
-            <li><a href="#/" class="footer-col__link">Vendas Corporativas B2B</a></li>
+            <li><a href="#/antes-depois" class="footer-col__link">Case Study: Antes × Depois</a></li>
+            <li><button type="button" class="footer-col__link" data-info-modal="lojas">Nossas Lojas Físicas</button></li>
+            <li><button type="button" class="footer-col__link" data-info-modal="garantia">Política de Garantia e RMA</button></li>
+            <li><button type="button" class="footer-col__link" data-info-modal="atendimento">Central de Atendimento &amp; FAQ</button></li>
+            <li><button type="button" class="footer-col__link" data-info-modal="b2b">Vendas Corporativas B2B</button></li>
           </ul>
         </div>
         <div>
           <h4 class="footer-col__title">Atendimento</h4>
           <ul class="footer-col__list">
+            <li><a href="#/rastreio" class="footer-col__link">Rastrear meu pedido</a></li>
+            <li><a href="#/conta" class="footer-col__link">Minha Conta &amp; Pedidos</a></li>
             <li><span class="footer-col__link">Seg a Sex • 08h às 19h</span></li>
-            <li><span class="footer-col__link">Sábado • 09h às 13h</span></li>
             <li><span class="footer-col__link">SAC: (47) 3305-5150</span></li>
             <li><span class="footer-col__link">sac@pichau.com.br</span></li>
           </ul>
@@ -627,8 +661,8 @@
           <img src="assets/pichau/pichau-wordmark-white.webp" alt="Pichau" class="brand__logo brand__logo--footer brand__logo--dark" width="96" height="22" />
           <img src="assets/pichau/pichau-wordmark-red.webp" alt="Pichau" class="brand__logo brand__logo--footer brand__logo--light" width="96" height="22" />
         </a>
-        <span>PICHAU INFORMÁTICA • CNPJ 09.376.495/0001-22 • Joinville, SC</span>
-        <span>Redesign conceitual focado em hierarquia visual e conforto ocular</span>
+        <span>Redesign conceitual independente de UI/UX • Sem vínculo comercial com a Pichau Informática</span>
+        <a href="#/antes-depois" class="footer-col__link" style="font-weight: 600;">Ver comparativo Antes × Depois →</a>
       </div>
     </div>
   </footer>
@@ -685,56 +719,15 @@
     <div class="drawer__body" id="favorites-drawer-body"></div>
   </aside>
 
-  <!-- Product Quick-View Modal -->
-  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" aria-hidden="true">
+  <!-- Institutional Info Modal (Lojas, Atendimento, B2B, App, Garantia) -->
+  <div class="modal modal--sm" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" aria-hidden="true">
     <div class="modal__header">
-      <h2 class="drawer__title" id="qv-modal-heading">Detalhes do Produto</h2>
+      <h2 class="drawer__title" id="info-modal-title">Informações</h2>
       <button type="button" class="icon-close" data-close-all aria-label="Fechar modal">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="modal__body" id="product-modal-body"></div>
-  </div>
-
-  <!-- Interactive PC Builder Modal -->
-  <div class="modal" id="builder-modal" role="dialog" aria-modal="true" aria-labelledby="builder-modal-title" aria-hidden="true">
-    <div class="modal__header">
-      <h2 class="drawer__title" id="builder-modal-title">Monte Seu PC • Configurador Rápido</h2>
-      <button type="button" class="icon-close" data-close-all aria-label="Fechar configurador">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal__body">
-      <div class="builder-form-grid">
-        <div class="builder-field">
-          <label for="pick-cpu">Processador (CPU)</label>
-          <select id="pick-cpu"></select>
-        </div>
-        <div class="builder-field">
-          <label for="pick-gpu">Placa de Vídeo (GPU)</label>
-          <select id="pick-gpu"></select>
-        </div>
-        <div class="builder-field">
-          <label for="pick-ram">Memória RAM &amp; Armazenamento</label>
-          <select id="pick-ram"></select>
-        </div>
-        <div class="builder-field">
-          <label for="pick-case">Gabinete &amp; Fonte Certificada 80 Plus</label>
-          <select id="pick-case"></select>
-        </div>
-      </div>
-
-      <div class="builder-total-box">
-        <div>
-          <div class="product-card__pix-row">
-            <span class="builder-preview__price" id="builder-modal-pix">R$ 0,00</span>
-            <span class="product-card__pix-pill">no PIX (15% OFF)</span>
-          </div>
-          <p class="builder-preview__sub" id="builder-modal-installments">Montagem profissional grátis inclusa</p>
-        </div>
-        <button type="button" class="btn-primary" id="builder-add-cart-btn">Adicionar PC ao Carrinho</button>
-      </div>
-    </div>
+    <div class="modal__body" id="info-modal-body"></div>
   </div>
 
   <!-- CEP Location Modal -->
