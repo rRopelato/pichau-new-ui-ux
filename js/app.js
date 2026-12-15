@@ -35,11 +35,12 @@
 
     // Full 8-Step Monte Seu PC State
     builderStepIdx: 0,
+    builderFpsRes: '1080p', // 1080p | 1440p | 4k
     builderSelected: {
-      cpu: pcBuilderSteps[0].items[1], // Ryzen 7 7800X3D pre-highlighted or user-pickable
+      cpu: pcBuilderSteps[0].items[1],
       mobo: pcBuilderSteps[1].items[0],
       ram: pcBuilderSteps[2].items[1],
-      gpu: pcBuilderSteps[3].items[1],
+      gpu: pcBuilderSteps[3].items.find((g) => g.id === 'b-gpu-4070tis-dual') || pcBuilderSteps[3].items[0],
       ssd: pcBuilderSteps[4].items[0],
       cooler: pcBuilderSteps[5].items[0],
       psu: pcBuilderSteps[6].items[1],
@@ -47,9 +48,22 @@
     },
     builderAssemblyFree: true,
 
+    // Side-by-Side Product Comparator (up to 3 product IDs)
+    compareIds: [],
+
+    // User-submitted Product Reviews keyed by product ID
+    productReviews: {},
+
     // Checkout State
     checkoutPayment: 'pix',
     checkoutConfirmedOrder: null,
+    checkoutBuyer: {
+      name: '',
+      email: '',
+      cpf: '',
+      street: '',
+      number: ''
+    },
 
     // Persistent Demo Account & Orders History
     user: null, // { name, email }
@@ -93,7 +107,9 @@
           builderIds,
           builderAssemblyFree: state.builderAssemblyFree,
           orders: state.orders,
-          user: state.user
+          user: state.user,
+          compareIds: state.compareIds,
+          productReviews: state.productReviews
         })
       );
     } catch (e) {}
@@ -121,6 +137,8 @@
       }
       if (Array.isArray(saved.orders) && saved.orders.length > 0) state.orders = saved.orders;
       if (saved.user && saved.user.name) state.user = saved.user;
+      if (Array.isArray(saved.compareIds)) state.compareIds = saved.compareIds.slice(0, 3);
+      if (saved.productReviews && typeof saved.productReviews === 'object') state.productReviews = saved.productReviews;
     } catch (e) {}
   }
 
@@ -147,7 +165,9 @@
     String(str || '')
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[-_/]+/g, ' ')
+      .replace(/\s+/g, ' ');
 
   const getProductById = (id) => products.find((p) => p.id === id);
 
@@ -179,6 +199,7 @@
   // --- Reusable Product Card ---
   function createProductCardHTML(product) {
     const isFav = state.favorites.has(product.id);
+    const isCompared = state.compareIds.includes(product.id);
     const badgeClass =
       product.badge.type === 'shipping'
         ? 'product-badge--shipping'
@@ -195,9 +216,21 @@
             class="product-fav-btn ${isFav ? 'is-active' : ''}"
             data-toggle-fav="${product.id}"
             aria-label="${isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}"
+            title="${isFav ? 'Remover dos favoritos' : 'Favoritar'}"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="product-compare-btn ${isCompared ? 'is-active' : ''}"
+            data-toggle-compare="${product.id}"
+            aria-label="${isCompared ? 'Remover do comparador' : 'Comparar produto'}"
+            title="${isCompared ? 'No comparador' : 'Comparar lado a lado'}"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>
             </svg>
           </button>
           <img src="${product.image}" alt="${product.title}" class="product-card__img" loading="lazy" />
@@ -236,9 +269,10 @@
   // 1. HASH ROUTER (Multi-Page Navigation with Back/Forward Support)
   // ==========================================================================
   function parseHash() {
-    const raw = (window.location.hash || '#/').replace(/^#/, '');
+    const rawFull = (window.location.hash || '#/').replace(/^#/, '');
+    const [raw, searchStr = ''] = rawFull.split('?');
     if (!raw || raw === '/' || raw === 'top' || raw === 'ofertas' || raw === 'catalogo' || raw === 'monte-seu-pc' || raw === 'footer') {
-      return { page: 'home', anchor: raw.startsWith('/') ? '' : raw };
+      return { page: 'home', anchor: raw.startsWith('/') ? '' : raw, searchStr };
     }
     const parts = raw.replace(/^\/+/, '').split('/');
     const [section, param] = parts;
@@ -250,7 +284,7 @@
       return { page: 'category', param: 'all', query: decodeURIComponent(param || '') };
     }
     if (section === 'monte-seu-pc') {
-      return { page: 'builder' };
+      return { page: 'builder', searchStr };
     }
     if (section === 'produto' && param) {
       return { page: 'product', param: decodeURIComponent(param) };
@@ -268,6 +302,26 @@
       return { page: 'tracking', param: decodeURIComponent(param || '') };
     }
     return { page: 'home', anchor: '' };
+  }
+
+  function applySharedBuilderQuery(searchStr) {
+    if (!searchStr) return;
+    const params = new URLSearchParams(searchStr);
+    let applied = 0;
+    pcBuilderSteps.forEach((step) => {
+      const id = params.get(step.key);
+      if (id) {
+        const match = step.items.find((i) => i.id === id);
+        if (match) {
+          state.builderSelected[step.key] = match;
+          applied += 1;
+        }
+      }
+    });
+    if (applied > 0) {
+      savePersistedState();
+      showToast(`Setup compartilhado carregado (${applied} peças)!`);
+    }
   }
 
   function navigateTo(hash) {
@@ -333,6 +387,7 @@
     }
 
     if (parsed.page === 'builder') {
+      if (parsed.searchStr) applySharedBuilderQuery(parsed.searchStr);
       setActiveView('view-builder');
       syncSubnavActive('');
       document.title = 'Monte Seu PC — Configurador Pichau';
@@ -401,6 +456,7 @@
       keyboard: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>',
       pc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
       monitor: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+      gamepad: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="6"/></svg>',
       chair: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="5" y="11" width="14" height="6" rx="2"/><path d="M12 17v4M8 21h8"/></svg>',
       laptop: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
       flame: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--crimson);"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
@@ -592,14 +648,18 @@
       { slug: 'hardware', label: 'Hardware (Todos)' },
       { slug: 'gpu', label: 'Placas de Vídeo' },
       { slug: 'cpu', label: 'Processadores' },
+      { slug: 'kit-upgrade', label: 'Kit Upgrade' },
       { slug: 'mobo', label: 'Placas-Mãe' },
       { slug: 'ram', label: 'Memórias RAM' },
       { slug: 'ssd', label: 'SSDs & Armazenamento' },
       { slug: 'cooler', label: 'Coolers & Water Coolers' },
       { slug: 'psu', label: 'Fontes' },
+      { slug: 'cases', label: 'Gabinetes Gamer' },
       { slug: 'monitors', label: 'Monitores' },
       { slug: 'pcs', label: 'PCs Gamer Prontos' },
       { slug: 'peripherals', label: 'Periféricos' },
+      { slug: 'mousepads', label: 'Mousepads Gamer' },
+      { slug: 'consoles', label: 'Consoles & Games' },
       { slug: 'notebooks', label: 'Notebooks' },
       { slug: 'chairs', label: 'Cadeiras Gamer' }
     ];
@@ -901,6 +961,28 @@
     return { totalPix, estimatedWatts, psuCapacity, wattageSafe, selectedCount };
   }
 
+  function getBuilderFpsEstimates() {
+    const cpu = state.builderSelected.cpu;
+    const gpu = state.builderSelected.gpu;
+    if (!gpu || !gpu.fpsBase) return null;
+    const cpuFactor = cpu && cpu.cpuFactor ? cpu.cpuFactor : 1.0;
+    const resMult =
+      state.builderFpsRes === '4k' ? 0.52 : state.builderFpsRes === '1440p' ? 0.78 : 1.0;
+    const games = [
+      { key: 'valorant', name: 'Valorant (Competitivo)', cpuWeight: 0.75, maxBar: 580 },
+      { key: 'cs2', name: 'Counter-Strike 2 (Alto)', cpuWeight: 0.6, maxBar: 450 },
+      { key: 'warzone', name: 'Call of Duty: Warzone', cpuWeight: 0.35, maxBar: 240 },
+      { key: 'cyberpunk', name: 'Cyberpunk 2077 (DLSS/FSR)', cpuWeight: 0.2, maxBar: 180 }
+    ];
+    return games.map((g) => {
+      const base = gpu.fpsBase[g.key] || 100;
+      const cpuScale = 1 + (cpuFactor - 1) * g.cpuWeight;
+      const fps = Math.max(30, Math.round(base * cpuScale * resMult));
+      const pct = Math.min(100, Math.round((fps / g.maxBar) * 100));
+      return { name: g.name, fps, pct };
+    });
+  }
+
   function renderBuilderPage() {
     const root = document.getElementById('builder-page-root');
     if (!root) return;
@@ -920,6 +1002,7 @@
     }
 
     const metrics = getBuilderMetrics();
+    const fpsList = getBuilderFpsEstimates();
     const installment12 = metrics.totalPix / 0.85 / 12;
     const loadPct = metrics.psuCapacity
       ? Math.min(100, Math.round((metrics.estimatedWatts / metrics.psuCapacity) * 100))
@@ -934,12 +1017,19 @@
 
       <div class="category-head">
         <div>
+          <span class="pombo-seal" style="margin-bottom: 10px;">
+            <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="18" height="20" />
+            Montagem Oficial Pichau • BIOS Atualizada
+          </span>
           <h1 class="category-head__title">Monte Seu PC Sob Medida</h1>
           <p class="category-head__meta">
-            Selecione peça por peça com verificação automática de socket e fonte • Montagem profissional grátis Pichau
+            Selecione peça por peça com trava de socket, consumo em Watts e estimativa de FPS ao vivo
           </p>
         </div>
-        <button type="button" class="btn-secondary" id="builder-reset-btn" style="font-size: 13px;">Limpar peças</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary" id="builder-share-btn" style="font-size: 13px;">Compartilhar Setup</button>
+          <button type="button" class="btn-secondary" id="builder-reset-btn" style="font-size: 13px;">Limpar peças</button>
+        </div>
       </div>
 
       <!-- 8-Step Interactive Stepper -->
@@ -1060,6 +1150,45 @@
               .join('')}
           </div>
 
+          <!-- Live FPS Estimator -->
+          <div class="fps-box" id="builder-fps-box">
+            <div class="fps-box__head">
+              <span class="fps-box__title">FPS Estimado em Jogos</span>
+              <div class="fps-res-tabs" role="tablist" aria-label="Resolução de teste">
+                ${['1080p', '1440p', '4k']
+                  .map(
+                    (res) => `
+                  <button type="button" class="fps-res-btn ${state.builderFpsRes === res ? 'is-active' : ''}" data-fps-res="${res}">
+                    ${res.toUpperCase()}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+            ${
+              fpsList
+                ? `<div class="fps-list">
+                    ${fpsList
+                      .map(
+                        (item) => `
+                      <div class="fps-row">
+                        <div class="fps-row__top">
+                          <span class="fps-row__game">${item.name}</span>
+                          <span class="fps-row__val">${item.fps} FPS</span>
+                        </div>
+                        <div class="fps-bar">
+                          <div class="fps-bar__fill" style="width: ${item.pct}%;"></div>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>`
+                : `<p style="font-size: 12px; color: var(--text-muted);">Selecione uma Placa de Vídeo para calcular a performance estimada.</p>`
+            }
+          </div>
+
           <div class="wattage-box">
             <div class="wattage-box__row">
               <span>Consumo Estimado</span>
@@ -1103,6 +1232,13 @@
     root.querySelectorAll('[data-builder-goto]').forEach((el) => {
       el.addEventListener('click', () => {
         state.builderStepIdx = Number(el.dataset.builderGoto);
+        renderBuilderPage();
+      });
+    });
+
+    root.querySelectorAll('[data-fps-res]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.builderFpsRes = btn.dataset.fpsRes;
         renderBuilderPage();
       });
     });
@@ -1163,6 +1299,27 @@
       savePersistedState();
     });
 
+    root.querySelector('#builder-share-btn')?.addEventListener('click', () => {
+      const params = new URLSearchParams();
+      pcBuilderSteps.forEach((step) => {
+        if (state.builderSelected[step.key]) {
+          params.set(step.key, state.builderSelected[step.key].id);
+        }
+      });
+      const shareHash = `#/monte-seu-pc?${params.toString()}`;
+      const base = window.location.href.split('#')[0];
+      const fullUrl = `${base}${shareHash}`;
+      window.history.replaceState(null, '', shareHash);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(
+          () => showToast('Link do seu setup copiado para a área de transferência!'),
+          () => showToast('URL do setup atualizada na barra de endereço!')
+        );
+      } else {
+        showToast('URL do setup atualizada na barra de endereço!');
+      }
+    });
+
     root.querySelector('#builder-reset-btn')?.addEventListener('click', () => {
       pcBuilderSteps.forEach((s) => { state.builderSelected[s.key] = null; });
       state.builderStepIdx = 0;
@@ -1175,14 +1332,55 @@
   // ==========================================================================
   // 6. PRODUCT DETAIL PAGE (PDP) WITH SHIPPING CALCULATOR & RELATED ITEMS
   // ==========================================================================
+  function getDefaultReviewsForProduct(p) {
+    const base = [
+      {
+        author: 'Lucas M. — Curitiba/PR',
+        rating: 5,
+        date: 'Há 3 dias',
+        text: `Produto chegou super bem embalado pela Pichau antes do prazo. Desempenho excelente na linha ${p.brand} e preço no PIX imbatível.`
+      },
+      {
+        author: 'Fernanda S. — São Paulo/SP',
+        rating: 5,
+        date: 'Há 1 semana',
+        text: `Acabamento impecável, exatamente como nas especificações (${p.sku}). Recomendo demais para quem busca qualidade sem dor de cabeça.`
+      },
+      {
+        author: 'Gabriel T. — Joinville/SC',
+        rating: 4,
+        date: 'Há 2 semanas',
+        text: `Excelente custo-benefício em ${p.categoryLabel}. A entrega expressa foi muito rápida e a nota fiscal já veio com garantia nacional.`
+      }
+    ];
+    const custom = state.productReviews[p.id] || [];
+    return [...custom, ...base];
+  }
+
   function renderProductDetailPage(p) {
     const root = document.getElementById('product-page-root');
     if (!root) return;
 
     const isFav = state.favorites.has(p.id);
+    const isCompared = state.compareIds.includes(p.id);
     const related = products
       .filter((item) => item.id !== p.id && (item.category === p.category || item.department === p.department))
       .slice(0, 4);
+
+    const reviews = getDefaultReviewsForProduct(p);
+    const totalReviewsCount = p.reviews + (state.productReviews[p.id]?.length || 0);
+    const dist = [
+      { stars: 5, pct: 84 },
+      { stars: 4, pct: 12 },
+      { stars: 3, pct: 3 },
+      { stars: 2, pct: 1 },
+      { stars: 1, pct: 0 }
+    ];
+
+    const warrantyText =
+      p.category === 'gpu' || p.category === 'ssd' || p.category === 'ram'
+        ? '36 meses de garantia oficial nacional'
+        : '12 meses de garantia oficial nacional';
 
     root.innerHTML = `
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -1214,7 +1412,7 @@
           <div class="product-card__rating">
             <svg width="15" height="15" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <strong>${p.rating.toFixed(1)}</strong>
-            <span>(${p.reviews} avaliações verificadas)</span>
+            <span>(${totalReviewsCount} avaliações verificadas)</span>
           </div>
 
           <div class="pdp-price-card">
@@ -1233,6 +1431,9 @@
             <button type="button" class="btn-secondary" data-add-cart="${p.id}">Adicionar ao Carrinho</button>
             <button type="button" class="btn-secondary" data-toggle-fav="${p.id}">
               ${isFav ? 'Favoritado ♥' : 'Favoritar'}
+            </button>
+            <button type="button" class="btn-secondary" data-toggle-compare="${p.id}">
+              ${isCompared ? 'No Comparador ✓' : 'Comparar'}
             </button>
           </div>
 
@@ -1267,6 +1468,83 @@
         </div>
       </div>
 
+      <!-- Technical Specifications Table + Customer Reviews -->
+      <div class="pdp-sections">
+        <section class="pdp-panel" aria-label="Especificações técnicas">
+          <h2 class="pdp-panel__title">Especificações Técnicas</h2>
+          <table class="specs-table">
+            <tbody>
+              <tr><th>Marca</th><td>${p.brand}</td></tr>
+              <tr><th>Modelo / SKU</th><td>${p.sku}</td></tr>
+              <tr><th>Categoria</th><td>${p.categoryLabel}</td></tr>
+              <tr><th>Disponibilidade</th><td style="color: var(--emerald-bright);">Pronta entrega (${p.stock} unidades)</td></tr>
+              <tr><th>Garantia</th><td>${warrantyText}</td></tr>
+              <tr><th>Envio</th><td>${p.freeShipping ? 'Frete Grátis Expresso' : 'Expresso Pichau / SEDEX'} • Joinville/SC</td></tr>
+              ${p.specs
+                .map((sp, i) => `<tr><th>Destaque ${i + 1}</th><td>${sp}</td></tr>`)
+                .join('')}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="pdp-panel" aria-label="Avaliações de clientes">
+          <h2 class="pdp-panel__title">Avaliações de Clientes (${totalReviewsCount})</h2>
+          <div class="reviews-summary">
+            <div class="reviews-score">
+              <div class="reviews-score__num">${p.rating.toFixed(1)}</div>
+              <div class="reviews-score__stars" aria-label="${p.rating.toFixed(1)} de 5 estrelas">★★★★★</div>
+              <div style="font-size: 12px; color: var(--text-muted);">${totalReviewsCount} avaliações</div>
+            </div>
+            <div class="reviews-bars">
+              ${dist
+                .map(
+                  (d) => `
+                <div class="rating-bar-row">
+                  <span>${d.stars}★</span>
+                  <div class="rating-bar-track"><div class="rating-bar-fill" style="width: ${d.pct}%;"></div></div>
+                  <span>${d.pct}%</span>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="reviews-list">
+            ${reviews
+              .map(
+                (rev) => `
+              <article class="review-card">
+                <div class="review-card__head">
+                  <div>
+                    <span class="review-card__author">${rev.author}</span>
+                    <span class="review-card__badge" style="margin-left: 8px;">✓ Compra verificada</span>
+                  </div>
+                  <span style="font-size: 12px; color: var(--amber);">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)} <span style="color: var(--text-muted); margin-left: 4px;">${rev.date}</span></span>
+                </div>
+                <p class="review-card__text">${rev.text}</p>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+
+          <form class="review-form" id="pdp-review-form">
+            <div style="font-size: 13px; font-weight: 700;">Deixe sua avaliação</div>
+            <div class="review-form__row">
+              <input type="text" id="rev-author" class="newsletter-form__input" value="${state.user ? state.user.name : ''}" placeholder="Seu nome e cidade" required style="height: 38px;" />
+              <select id="rev-rating" class="sort-select" style="height: 38px;">
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+              </select>
+            </div>
+            <input type="text" id="rev-text" class="newsletter-form__input" placeholder="Conte sua experiência com o hardware..." required style="height: 38px;" />
+            <button type="submit" class="btn-secondary" style="justify-self: start; padding: 8px 16px; font-size: 13px;">Publicar Avaliação</button>
+          </form>
+        </section>
+      </div>
+
       ${
         related.length
           ? `
@@ -1298,39 +1576,279 @@
       showToast(`Frete recalculado para o CEP ${cepVal}`);
       renderProductDetailPage(p);
     });
+
+    root.querySelector('#pdp-review-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = root.querySelector('#rev-author').value.trim();
+      const rating = Number(root.querySelector('#rev-rating').value) || 5;
+      const text = root.querySelector('#rev-text').value.trim();
+      if (!author || !text) return;
+      if (!state.productReviews[p.id]) state.productReviews[p.id] = [];
+      state.productReviews[p.id].unshift({ author, rating, date: 'Agora mesmo', text });
+      savePersistedState();
+      showToast('Avaliação publicada com sucesso!');
+      renderProductDetailPage(p);
+    });
+  }
+
+  // ==========================================================================
+  // 6B. SIDE-BY-SIDE PRODUCT COMPARATOR (Up to 3 Products)
+  // ==========================================================================
+  function toggleCompare(id) {
+    const idx = state.compareIds.indexOf(id);
+    if (idx !== -1) {
+      state.compareIds.splice(idx, 1);
+      showToast('Produto removido do comparador');
+    } else {
+      if (state.compareIds.length >= 3) {
+        showToast('Máximo de 3 produtos no comparador. Remova um item primeiro.');
+        return;
+      }
+      state.compareIds.push(id);
+      showToast(`Adicionado ao comparador (${state.compareIds.length}/3)`);
+    }
+    savePersistedState();
+    updateCompareTray();
+    if (state.route.page === 'home') {
+      renderDailyDeals();
+      renderHomeCatalog();
+    } else if (state.route.page === 'category') {
+      renderCategoryPage();
+    } else if (state.route.page === 'product') {
+      const p = getProductById(state.route.param);
+      if (p) renderProductDetailPage(p);
+    }
+  }
+
+  function updateCompareTray() {
+    const tray = document.getElementById('compare-tray');
+    if (!tray) return;
+    const items = state.compareIds.map(getProductById).filter(Boolean);
+    if (items.length === 0) {
+      tray.classList.remove('is-open');
+      tray.innerHTML = '';
+      return;
+    }
+    tray.classList.add('is-open');
+    tray.innerHTML = `
+      <div class="compare-tray__thumbs">
+        ${items.map((p) => `<img src="${p.image}" alt="${p.title}" class="compare-tray__thumb" title="${p.title}" />`).join('')}
+      </div>
+      <span style="font-size: 12.5px; font-weight: 700;">Comparar (${items.length}/3)</span>
+      <button type="button" class="btn-primary" id="open-compare-modal-btn" style="padding: 7px 14px; font-size: 12.5px;">Ver Tabela</button>
+      <button type="button" class="cart-item__remove" id="clear-compare-btn" aria-label="Limpar comparador">Limpar</button>
+    `;
+
+    tray.querySelector('#open-compare-modal-btn')?.addEventListener('click', openCompareModal);
+    tray.querySelector('#clear-compare-btn')?.addEventListener('click', () => {
+      state.compareIds = [];
+      savePersistedState();
+      updateCompareTray();
+      if (state.route.page === 'home') { renderDailyDeals(); renderHomeCatalog(); }
+      else if (state.route.page === 'category') renderCategoryPage();
+    });
+  }
+
+  function openCompareModal() {
+    const body = document.getElementById('compare-products-body');
+    const modal = document.getElementById('compare-products-modal');
+    if (!body || !modal) return;
+    const items = state.compareIds.map(getProductById).filter(Boolean);
+    if (items.length === 0) return;
+
+    const lowestPix = Math.min(...items.map((i) => i.pixPrice));
+
+    body.innerHTML = `
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              ${items
+                .map(
+                  (p) => `
+                <td class="compare-col-head">
+                  <img src="${p.image}" alt="${p.title}" />
+                  <a href="#/produto/${p.id}" style="font-weight: 700; display: block; margin-bottom: 8px;" data-close-all>${p.title}</a>
+                  <button type="button" class="cart-item__remove" data-toggle-compare="${p.id}" data-refresh-compare>Remover</button>
+                </td>
+              `
+                )
+                .join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Preço no PIX</th>
+              ${items
+                .map(
+                  (p) => `
+                <td>
+                  <strong style="font-size: 17px; color: var(--emerald-bright);">${formatBRL(p.pixPrice)}</strong>
+                  ${p.pixPrice === lowestPix && items.length > 1 ? '<span class="product-card__pix-pill" style="margin-left: 6px;">Melhor Preço</span>' : ''}
+                </td>
+              `
+                )
+                .join('')}
+            </tr>
+            <tr>
+              <th>Parcelamento</th>
+              ${items.map((p) => `<td>${p.installments}x de ${formatBRL(p.installmentPrice)} sem juros</td>`).join('')}
+            </tr>
+            <tr>
+              <th>Marca / SKU</th>
+              ${items.map((p) => `<td><strong>${p.brand}</strong> • ${p.sku}</td>`).join('')}
+            </tr>
+            <tr>
+              <th>Avaliação</th>
+              ${items.map((p) => `<td>★ <strong>${p.rating.toFixed(1)}</strong> (${p.reviews} avaliações)</td>`).join('')}
+            </tr>
+            <tr>
+              <th>Frete</th>
+              ${items.map((p) => `<td>${p.freeShipping ? '<strong style="color:var(--emerald-bright);">Frete Grátis</strong>' : 'Expresso Pichau'}</td>`).join('')}
+            </tr>
+            <tr>
+              <th>Especificações</th>
+              ${items
+                .map(
+                  (p) => `<td><ul style="padding-left: 16px; display: grid; gap: 4px; color: var(--text-secondary);">${p.specs.map((s) => `<li>${s}</li>`).join('')}</ul></td>`
+                )
+                .join('')}
+            </tr>
+            <tr>
+              <th>Ação</th>
+              ${items
+                .map(
+                  (p) => `<td><button type="button" class="btn-primary" style="width: 100%; padding: 9px 12px; font-size: 13px;" data-add-cart="${p.id}">Comprar</button></td>`
+                )
+                .join('')}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    openOverlayElement(modal);
   }
 
   // ==========================================================================
   // 7. DEDICATED CHECKOUT PAGE
   // ==========================================================================
+  function generatePixQrSVG(seedStr) {
+    const size = 21;
+    let hash = 2166136261;
+    for (let i = 0; i < seedStr.length; i += 1) {
+      hash ^= seedStr.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const isFinder = (r, c) =>
+      (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+    const finderBit = (r, c) => {
+      const lr = r >= size - 7 ? r - (size - 7) : r;
+      const lc = c >= size - 7 ? c - (size - 7) : c;
+      if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+      if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+      return false;
+    };
+    const rects = [];
+    for (let r = 0; r < size; r += 1) {
+      for (let c = 0; c < size; c += 1) {
+        if (r >= 8 && r <= 12 && c >= 8 && c <= 12) continue; // center logo badge
+        let on = false;
+        if (isFinder(r, c)) {
+          on = finderBit(r, c);
+        } else if (r === 6 || c === 6) {
+          on = (r + c) % 2 === 0;
+        } else {
+          hash = Math.imul(hash ^ (r * 31 + c * 17), 2246822519) >>> 0;
+          on = (hash & 3) !== 0 && (hash % 5) < 3;
+        }
+        if (on) rects.push(`<rect x="${c * 8 + 4}" y="${r * 8 + 4}" width="8" height="8" rx="1.2" fill="#0A0D16"/>`);
+      }
+    }
+    return `
+      <svg viewBox="0 0 ${size * 8 + 8} ${size * 8 + 8}" width="160" height="160" role="img" aria-label="QR Code PIX do pedido ${seedStr}">
+        <rect width="100%" height="100%" fill="#FFFFFF"/>
+        ${rects.join('')}
+        <rect x="68" y="68" width="40" height="40" rx="8" fill="#E11D38"/>
+        <text x="88" y="93" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">PIX</text>
+      </svg>
+    `;
+  }
+
   function renderCheckoutPage() {
     const root = document.getElementById('checkout-page-root');
     if (!root) return;
 
     if (state.checkoutConfirmedOrder) {
+      const ord = state.checkoutConfirmedOrder;
+      const isPix = ord.method.startsWith('PIX');
+      const pixPayload = `00020126580014br.gov.bcb.pix0136pichau-demo-${ord.code.toLowerCase()}520400005303986540${ord.total.toFixed(2)}5802BR5917PICHAU INFORMATICA6009JOINVILLE62140510${ord.code.replace(/[^A-Z0-9]/g, '')}6304A1F9`;
+
       root.innerHTML = `
         <div class="order-confirmed">
-          <div style="width:56px;height:56px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-bright);display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;">✓</div>
-          <h1 class="category-head__title" style="margin-bottom: 10px;">Pedido Confirmado!</h1>
-          <p style="color: var(--text-secondary); margin-bottom: 18px;">
-            Seu pedido simulado <strong>#${state.checkoutConfirmedOrder.code}</strong> foi registrado com sucesso para entrega em <strong>${state.location.city} (${state.location.cep})</strong>.
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px;">
+            <span class="pombo-seal">
+              <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="18" height="20" />
+              Pedido Confirmado • Pichau Oficial
+            </span>
+          </div>
+          <h1 class="category-head__title" style="margin-bottom: 10px;">Obrigado pela compra!</h1>
+          <p style="color: var(--text-secondary); margin-bottom: 14px;">
+            Seu pedido simulado <strong>#${ord.code}</strong> foi registrado para <strong>${ord.buyerName || 'Cliente Demo'}</strong> em <strong>${ord.address ? `${ord.address}, ` : ''}${ord.city} (${ord.cep})</strong>.
           </p>
-          <p style="font-size: 14px; color: var(--emerald-bright); font-weight: 700; margin-bottom: 24px;">
-            Total: ${formatBRL(state.checkoutConfirmedOrder.total)} (${state.checkoutConfirmedOrder.method})
+          <p style="font-size: 15px; color: var(--emerald-bright); font-weight: 700; margin-bottom: 16px;">
+            Total: ${formatBRL(ord.total)} (${ord.method})
           </p>
+
+          ${
+            isPix
+              ? `
+            <div class="pix-box">
+              <div style="font-size: 13px; font-weight: 700; color: var(--emerald-bright);">Escaneie o QR Code ou copie o código PIX</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Aprovação instantânea • Válido por 30 minutos (modo demonstração)</div>
+              <div class="pix-qr-wrap">
+                ${generatePixQrSVG(ord.code)}
+              </div>
+              <div class="pix-code-row">
+                <input type="text" class="pix-code-input" id="pix-payload-input" value="${pixPayload}" readonly aria-label="Código Pix Copia e Cola" />
+                <button type="button" class="btn-primary" id="copy-pix-btn" style="padding: 9px 14px; font-size: 12.5px;">Copiar PIX</button>
+              </div>
+            </div>
+          `
+              : ''
+          }
+
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <a href="#/rastreio/${state.checkoutConfirmedOrder.code}" class="btn-primary">Rastrear Pedido →</a>
+            <a href="#/rastreio/${ord.code}" class="btn-primary">Rastrear Pedido →</a>
             <a href="#/conta" class="btn-secondary">Ver em Meus Pedidos</a>
             <a href="#/" class="btn-secondary">Voltar para a Home</a>
           </div>
         </div>
       `;
+
+      root.querySelector('#copy-pix-btn')?.addEventListener('click', () => {
+        const inp = root.querySelector('#pix-payload-input');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pixPayload).then(
+            () => showToast('Código Pix Copia e Cola copiado!'),
+            () => {
+              inp?.select();
+              showToast('Código PIX selecionado para cópia!');
+            }
+          );
+        } else {
+          inp?.select();
+          showToast('Código PIX selecionado para cópia!');
+        }
+      });
       return;
     }
 
     if (state.cart.length === 0) {
       root.innerHTML = `
         <div class="order-confirmed">
+          <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="44" height="48" style="margin: 0 auto 14px; display: block; opacity: 0.9;" />
           <h1 class="category-head__title" style="margin-bottom: 10px;">Seu carrinho está vazio</h1>
           <p style="color: var(--text-secondary); margin-bottom: 22px;">Adicione hardware, periféricos ou monte seu PC antes de ir para o checkout.</p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
@@ -1341,6 +1859,10 @@
       `;
       return;
     }
+
+    // Pre-fill buyer name/email from logged-in account if empty
+    if (!state.checkoutBuyer.name && state.user?.name) state.checkoutBuyer.name = state.user.name;
+    if (!state.checkoutBuyer.email && state.user?.email) state.checkoutBuyer.email = state.user.email;
 
     const subtotalPix = state.cart.reduce((sum, item) => sum + item.pixPrice * item.qty, 0);
     const couponDiscount = state.couponApplied ? subtotalPix * 0.05 : 0;
@@ -1355,17 +1877,52 @@
         <span class="breadcrumb__current">Finalizar Pedido</span>
       </nav>
 
-      <h1 class="category-head__title" style="margin-bottom: 22px;">Checkout Seguro</h1>
+      <div class="category-head">
+        <div>
+          <h1 class="category-head__title">Checkout Seguro</h1>
+          <p class="category-head__meta">Ambiente protegido SSL 256-bit • Envio expresso direto de Joinville/SC</p>
+        </div>
+        <span class="pombo-seal">
+          <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="18" height="20" />
+          Garantia Oficial Pichau
+        </span>
+      </div>
 
       <div class="checkout-grid">
         <div>
           <div class="checkout-card">
-            <h2 class="checkout-card__title">1. Endereço e Entrega</h2>
-            <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 12px;">
-              Entregar em: <strong style="color: var(--text-primary);">${state.location.city} — CEP ${state.location.cep}</strong>
-            </p>
-            <div class="shipping-quote-row">
-              <span><strong>Expresso Pichau</strong> (2 a 3 dias úteis)</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <h2 class="checkout-card__title" style="margin-bottom: 0;">1. Dados do Comprador e Entrega</h2>
+              <button type="button" class="btn-secondary" id="checkout-demo-fill" style="padding: 6px 12px; font-size: 12px;">Preencher Dados Demo</button>
+            </div>
+            <div class="checkout-form-grid">
+              <div class="builder-field">
+                <label for="chk-name">Nome completo</label>
+                <input type="text" id="chk-name" class="newsletter-form__input" value="${state.checkoutBuyer.name}" placeholder="Ex: Rafael Ropelato" style="width: 100%; height: 40px;" />
+              </div>
+              <div class="builder-field">
+                <label for="chk-email">E-mail</label>
+                <input type="email" id="chk-email" class="newsletter-form__input" value="${state.checkoutBuyer.email}" placeholder="voce@email.com.br" style="width: 100%; height: 40px;" />
+              </div>
+              <div class="builder-field">
+                <label for="chk-cpf">CPF (demo)</label>
+                <input type="text" id="chk-cpf" class="newsletter-form__input" value="${state.checkoutBuyer.cpf}" placeholder="000.000.000-00" style="width: 100%; height: 40px;" />
+              </div>
+              <div class="builder-field">
+                <label for="chk-cep">CEP / Cidade</label>
+                <input type="text" id="chk-cep" class="newsletter-form__input" value="${state.location.cep} — ${state.location.city}" readonly style="width: 100%; height: 40px; opacity: 0.85;" />
+              </div>
+              <div class="builder-field">
+                <label for="chk-street">Rua / Avenida</label>
+                <input type="text" id="chk-street" class="newsletter-form__input" value="${state.checkoutBuyer.street}" placeholder="Av. Paulista" style="width: 100%; height: 40px;" />
+              </div>
+              <div class="builder-field">
+                <label for="chk-number">Número / Complemento</label>
+                <input type="text" id="chk-number" class="newsletter-form__input" value="${state.checkoutBuyer.number}" placeholder="1000, Apto 42" style="width: 100%; height: 40px;" />
+              </div>
+            </div>
+            <div class="shipping-quote-row" style="margin-top: 14px;">
+              <span><strong>Expresso Pichau</strong> • ${state.location.city} (2 a 3 dias úteis)</span>
               <strong style="color: var(--emerald-bright);">${finalPix >= 999 ? 'Frete Grátis' : 'R$ 24,90'}</strong>
             </div>
           </div>
@@ -1375,7 +1932,7 @@
             <div class="pay-methods">
               <button type="button" class="pay-method ${state.checkoutPayment === 'pix' ? 'is-active' : ''}" data-pay-method="pix">
                 <div style="font-weight: 700; margin-bottom: 4px; color: var(--emerald-bright);">PIX (15% OFF)</div>
-                <div style="font-size: 12.5px; color: var(--text-secondary);">Aprovação instantânea • ${formatBRL(finalPix)}</div>
+                <div style="font-size: 12.5px; color: var(--text-secondary);">QR Code + Copia e Cola • ${formatBRL(finalPix)}</div>
               </button>
               <button type="button" class="pay-method ${state.checkoutPayment === 'card' ? 'is-active' : ''}" data-pay-method="card">
                 <div style="font-weight: 700; margin-bottom: 4px;">Cartão de Crédito</div>
@@ -1418,30 +1975,57 @@
           </div>
 
           <button type="button" class="btn-primary" id="confirm-checkout-btn" style="width: 100%;">
-            Confirmar Pedido
+            ${state.checkoutPayment === 'pix' ? 'Gerar QR Code PIX e Confirmar' : 'Confirmar Pedido no Cartão'}
           </button>
         </aside>
       </div>
     `;
 
+    const captureBuyerInputs = () => {
+      state.checkoutBuyer = {
+        name: root.querySelector('#chk-name')?.value.trim() || '',
+        email: root.querySelector('#chk-email')?.value.trim() || '',
+        cpf: root.querySelector('#chk-cpf')?.value.trim() || '',
+        street: root.querySelector('#chk-street')?.value.trim() || '',
+        number: root.querySelector('#chk-number')?.value.trim() || ''
+      };
+    };
+
+    root.querySelector('#checkout-demo-fill')?.addEventListener('click', () => {
+      state.checkoutBuyer = {
+        name: state.user?.name || 'Visitante Gamer',
+        email: state.user?.email || 'gamer@pichau-demo.com.br',
+        cpf: '123.456.789-00',
+        street: 'Av. Paulista',
+        number: '1578, Apto 12'
+      };
+      renderCheckoutPage();
+      showToast('Dados de demonstração preenchidos!');
+    });
+
     root.querySelectorAll('[data-pay-method]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        captureBuyerInputs();
         state.checkoutPayment = btn.dataset.payMethod;
         renderCheckoutPage();
       });
     });
 
     root.querySelector('#confirm-checkout-btn')?.addEventListener('click', () => {
+      captureBuyerInputs();
       const now = new Date();
       const dateStr = now.toLocaleDateString('pt-BR');
+      const addr = [state.checkoutBuyer.street, state.checkoutBuyer.number].filter(Boolean).join(', ');
       const newOrder = {
         code: `PCH-2026-${Math.floor(1000 + Math.random() * 9000)}`,
         date: dateStr,
         total: displayTotal,
         method: state.checkoutPayment === 'pix' ? 'PIX à vista' : 'Cartão 12x sem juros',
+        buyerName: state.checkoutBuyer.name || state.user?.name || 'Visitante Gamer',
+        address: addr,
         city: state.location.city,
         cep: state.location.cep,
-        stage: 1, // Pagamento confirmado
+        stage: 1,
         items: state.cart.map((i) => ({ ...i }))
       };
       state.orders.unshift(newOrder);
@@ -1749,6 +2333,10 @@
           <h1 class="category-head__title">Rastrear Pedido</h1>
           <p class="category-head__meta">Consulte em tempo real o andamento do seu hardware ou PC montado.</p>
         </div>
+        <span class="pombo-seal">
+          <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="18" height="20" />
+          Logística Oficial • Joinville/SC
+        </span>
       </div>
 
       <form class="tracking-search" id="tracking-form">
@@ -2179,6 +2767,13 @@
         return matchesCat && matchesText;
       });
 
+      const highlightMatch = (text, queryNorm) => {
+        const idx = normText(text).indexOf(queryNorm);
+        if (idx === -1 || !queryNorm) return text;
+        const end = idx + queryNorm.length;
+        return `${text.slice(0, idx)}<mark class="search-mark">${text.slice(idx, end)}</mark>${text.slice(end)}`;
+      };
+
       if (matches.length === 0) {
         resultsBox.innerHTML = `<div class="search-results__empty">Nenhum hardware encontrado para "${input.value}"</div>`;
       } else {
@@ -2189,7 +2784,7 @@
           <a href="#/produto/${p.id}" class="search-results__item">
             <img src="${p.image}" alt="${p.title}" class="search-results__thumb" />
             <div class="search-results__info">
-              <div class="search-results__title">${p.title}</div>
+              <div class="search-results__title">${highlightMatch(p.title, q)}</div>
               <div class="search-results__meta">${p.categoryLabel} • ★ ${p.rating.toFixed(1)}</div>
             </div>
             <span class="search-results__price">${formatBRL(p.pixPrice)}</span>
@@ -2290,6 +2885,19 @@
         e.preventDefault();
         e.stopPropagation();
         toggleFavorite(favBtn.dataset.toggleFav);
+        return;
+      }
+
+      const cmpBtn = e.target.closest('[data-toggle-compare]');
+      if (cmpBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const refreshModal = cmpBtn.hasAttribute('data-refresh-compare');
+        toggleCompare(cmpBtn.dataset.toggleCompare);
+        if (refreshModal) {
+          if (state.compareIds.length > 0) openCompareModal();
+          else closeAllModals();
+        }
         return;
       }
 
@@ -2451,6 +3059,7 @@
     renderPresetPreview('entry');
     updateCartUI();
     updateFavoritesUI();
+    updateCompareTray();
     initSearch();
     bindEvents();
     startHeroAutoPlay();

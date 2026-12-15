@@ -13,11 +13,13 @@ window.PICHAU_DATA = {
       subcategories: [
         { slug: 'gpu', label: 'Placas de Vídeo' },
         { slug: 'cpu', label: 'Processadores' },
+        { slug: 'kit-upgrade', label: 'Kit Upgrade' },
         { slug: 'mobo', label: 'Placas-Mãe' },
         { slug: 'ram', label: 'Memórias RAM' },
         { slug: 'ssd', label: 'SSDs & Armazenamento' },
         { slug: 'cooler', label: 'Coolers & Water Coolers' },
-        { slug: 'psu', label: 'Fontes de Alimentação' }
+        { slug: 'psu', label: 'Fontes de Alimentação' },
+        { slug: 'cases', label: 'Gabinetes Gamer' }
       ]
     },
     {
@@ -28,7 +30,8 @@ window.PICHAU_DATA = {
         { slug: 'peripherals', label: 'Todos os Periféricos' },
         { slug: 'keyboard', label: 'Teclados Mecânicos' },
         { slug: 'mouse', label: 'Mouses Gamer' },
-        { slug: 'headset', label: 'Headsets Gamer' }
+        { slug: 'headset', label: 'Headsets Gamer' },
+        { slug: 'mousepads', label: 'Mousepads Gamer' }
       ]
     },
     {
@@ -46,6 +49,14 @@ window.PICHAU_DATA = {
       icon: 'monitor',
       subcategories: [
         { slug: 'monitors', label: 'Monitores Gamer 165Hz / 240Hz' }
+      ]
+    },
+    {
+      slug: 'consoles',
+      label: 'Consoles & Games',
+      icon: 'gamepad',
+      subcategories: [
+        { slug: 'consoles', label: 'Consoles PS5 & Controles' }
       ]
     },
     {
@@ -77,15 +88,19 @@ window.PICHAU_DATA = {
     hardware: 'Hardware',
     gpu: 'Placas de Vídeo',
     cpu: 'Processadores',
+    'kit-upgrade': 'Kit Upgrade',
     mobo: 'Placas-Mãe',
     ram: 'Memórias RAM',
     ssd: 'SSDs & Armazenamento',
     cooler: 'Coolers & Water Coolers',
     psu: 'Fontes de Alimentação',
+    cases: 'Gabinetes Gamer',
     peripherals: 'Periféricos',
     keyboard: 'Teclados Mecânicos',
     mouse: 'Mouses Gamer',
     headset: 'Headsets Gamer',
+    mousepads: 'Mousepads Gamer',
+    consoles: 'Consoles & Games',
     pcs: 'PCs Gamer Prontos',
     'pcs-pro': 'PCs Alta Performance',
     monitors: 'Monitores Gamer',
@@ -688,10 +703,207 @@ window.PICHAU_DATA = {
         'Low Blue Light e Flicker-Free para máximo conforto ocular',
         'Modelo oficial Pichau PG-CTPROS27-BL01'
       ]
+    },
+    // --- Priority 2 Expanded Categories (Mid-Range GPUs, Kit Upgrade, Gabinete, Mousepad, Consoles) ---
+    {
+      id: 'asus-rtx-4060-dual',
+      title: 'Placa de Vídeo ASUS GeForce RTX 4060 Dual OC Edition, 8GB GDDR6',
+      brand: 'ASUS',
+      category: 'gpu',
+      department: 'hardware',
+      subtags: ['gpu', 'hardware', 'ofertas'],
+      categoryLabel: 'Placas de Vídeo',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: '14% OFF', type: 'discount' },
+      rating: 4.9,
+      reviews: 286,
+      oldPrice: 2449.90,
+      pixPrice: 2099.90,
+      installmentPrice: 205.87,
+      installments: 12,
+      sku: 'DUAL-RTX4060-O8G-EVO',
+      stock: 38,
+      image: 'assets/pichau/gpu_rtx4060_dual.webp',
+      pichauUrl: 'https://www.pichau.com.br/placa-de-video-asus-geforce-rtx-4060-dual-oc-edition-8gb-gddr6-128-bit-dual-rtx4060-o8g-evo',
+      specs: [
+        '8GB GDDR6 128-bit • Arquitetura NVIDIA Ada Lovelace',
+        'Clock Boost até 2535 MHz (Modo OC) • DLSS 3 & Reflex',
+        'Sistema Dual Fan Axial-tech compacto de 22.7cm (2.5 slots)',
+        'Baixo consumo de apenas 115W • Garantia oficial 36 meses'
+      ]
+    },
+    {
+      id: 'gigabyte-rx-7600-gaming',
+      title: 'Placa de Vídeo Gigabyte Radeon RX 7600 Gaming OC, 8GB GDDR6, Triple Fan',
+      brand: 'Gigabyte',
+      category: 'gpu',
+      department: 'hardware',
+      subtags: ['gpu', 'hardware', 'ofertas'],
+      categoryLabel: 'Placas de Vídeo',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Custo-Benefício', type: 'bestseller' },
+      rating: 4.8,
+      reviews: 194,
+      oldPrice: 2149.90,
+      pixPrice: 1799.90,
+      installmentPrice: 176.46,
+      installments: 12,
+      sku: 'GV-R76GAMING-OC-8GD',
+      stock: 29,
+      image: 'assets/pichau/gpu_rx7600_gaming.webp',
+      pichauUrl: 'https://www.pichau.com.br/placa-de-video-gigabyte-radeon-rx-7600-gaming-oc-8gb-gddr6-128-bit-gv-r76gaming-oc-8gd',
+      specs: [
+        '8GB GDDR6 128-bit • Arquitetura AMD RDNA 3 (2048 Stream Processors)',
+        'Clock Boost até 2755 MHz • Suporte FSR 3 com Frame Generation',
+        'Refrigeração WINDFORCE Triple Fan com 5 heatpipes de cobre',
+        'Ideal para 1080p Ultra e competitivo com altíssimo custo-benefício'
+      ]
+    },
+    {
+      id: 'kit-upgrade-ryzen5-b650',
+      title: 'Pichau Kit Upgrade, AMD Ryzen 5 7600 + Placa-Mãe MSI B650M DDR5',
+      brand: 'Pichau',
+      category: 'kit-upgrade',
+      department: 'hardware',
+      subtags: ['kit-upgrade', 'hardware', 'cpu', 'mobo', 'ofertas'],
+      categoryLabel: 'Kit Upgrade',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Kit Pronto', type: 'discount' },
+      rating: 4.9,
+      reviews: 147,
+      oldPrice: 2699.90,
+      pixPrice: 2199.90,
+      installmentPrice: 215.67,
+      installments: 12,
+      sku: 'KIT-R5-7600-B650M',
+      stock: 24,
+      image: 'assets/pichau/kit_upgrade_r5_b650.webp',
+      pichauUrl: 'https://www.pichau.com.br/pichau-kit-upgrade-amd-ryzen-5-7600-b650m-ddr5',
+      specs: [
+        'Processador AMD Ryzen 5 7600 (6C/12T até 5.1GHz, AM5)',
+        'Placa-Mãe MSI PRO B650M-P com 4 slots DDR5 e M.2 PCIe 4.0',
+        'BIOS atualizada e compatibilidade testada pela equipe Pichau',
+        'Pronto para migrar seu setup para a plataforma AM5 DDR5'
+      ]
+    },
+    {
+      id: 'gabinete-pichau-voyager-one',
+      title: 'Gabinete Gamer Pichau Voyager One, Full-Tower, Lateral de Vidro, Preto',
+      brand: 'Pichau',
+      category: 'cases',
+      department: 'hardware',
+      subtags: ['cases', 'hardware'],
+      categoryLabel: 'Gabinetes Gamer',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'Design Lab', type: 'bestseller' },
+      rating: 4.9,
+      reviews: 91,
+      oldPrice: 649.90,
+      pixPrice: 499.90,
+      installmentPrice: 49.01,
+      installments: 12,
+      sku: 'PG-VY1-BK01',
+      stock: 19,
+      image: 'assets/pichau/case_voyager_one.webp',
+      pichauUrl: 'https://www.pichau.com.br/hardware/gabinete',
+      specs: [
+        'Estrutura Full-Tower com amplo fluxo de ar e vidro temperado',
+        'Suporta radiadores Water Cooler de até 360mm e GPUs até 400mm',
+        'Espaço dedicado para cable management limpo e fonte isolada',
+        'Projeto autoral Pichau Design Lab com filtros magnéticos'
+      ]
+    },
+    {
+      id: 'mousepad-pichau-stellar',
+      title: 'Mousepad Gamer Pichau Stellar Balanced, 500x400x3mm, Microfibra, Preto',
+      brand: 'Pichau',
+      category: 'mousepads',
+      department: 'peripherals',
+      subtags: ['mousepads', 'peripherals'],
+      categoryLabel: 'Mousepads Gamer',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'Oferta', type: 'offer' },
+      rating: 4.9,
+      reviews: 176,
+      oldPrice: 129.90,
+      pixPrice: 89.90,
+      installmentPrice: 8.81,
+      installments: 12,
+      sku: 'PG-PSB-GRB01',
+      stock: 94,
+      image: 'assets/pichau/mousepad_stellar.webp',
+      pichauUrl: 'https://www.pichau.com.br/mousepad-gamer-pichau-stellar-balanced-500x400x3mm-preto-pg-psb-grb01',
+      specs: [
+        'Dimensões generosas de 500x400mm com 3mm de espessura',
+        'Superfície Balanced em microfibra de baixa fricção e alta precisão',
+        'Bordas costuradas rebaixadas que não incomodam o pulso',
+        'Base emborrachada antiderrapante de alta aderência'
+      ]
+    },
+    {
+      id: 'console-ps5-slim-1tb',
+      title: 'Console Sony PlayStation 5 Slim, 1TB SSD, Leitor de Disco + 2 Jogos',
+      brand: 'Sony',
+      category: 'consoles',
+      department: 'consoles',
+      subtags: ['consoles', 'ofertas'],
+      categoryLabel: 'Consoles & Games',
+      dailyDeal: false,
+      freeShipping: true,
+      badge: { text: 'Bundle 2 Jogos', type: 'discount' },
+      rating: 5.0,
+      reviews: 238,
+      oldPrice: 3999.90,
+      pixPrice: 3499.90,
+      installmentPrice: 343.12,
+      installments: 12,
+      sku: '1000050613',
+      stock: 13,
+      image: 'assets/pichau/console_ps5_slim.webp',
+      pichauUrl: 'https://www.pichau.com.br/console-sony-playstation-5-slim-com-leitor-de-disco-ssd-1tb-com-controle-sem-fio-dualsense-com-2-jogos-branco-1000050613',
+      specs: [
+        'Edição Slim com Leitor de Disco Blu-ray Ultra HD e SSD 1TB',
+        'Acompanha controle sem fio DualSense + Astro Bot + Gran Turismo 7',
+        'Jogos em 4K até 120Hz com Ray Tracing e Áudio 3D Tempest',
+        'Garantia oficial Sony Brasil de 12 meses com nota fiscal'
+      ]
+    },
+    {
+      id: 'controle-dualsense-midnight',
+      title: 'Controle Sem Fio Sony DualSense PS5 / PC, Midnight Black, Wireless',
+      brand: 'Sony',
+      category: 'consoles',
+      department: 'consoles',
+      subtags: ['consoles', 'peripherals'],
+      categoryLabel: 'Consoles & Games',
+      dailyDeal: false,
+      freeShipping: false,
+      badge: { text: 'PC & PS5', type: 'bestseller' },
+      rating: 4.9,
+      reviews: 412,
+      oldPrice: 499.90,
+      pixPrice: 389.90,
+      installmentPrice: 38.22,
+      installments: 12,
+      sku: '1000050329',
+      stock: 47,
+      image: 'assets/pichau/controller_dualsense_black.webp',
+      pichauUrl: 'https://www.pichau.com.br/controle-dualsense-sony-ps5-midnight-black-wireless-1000050329',
+      specs: [
+        'Resposta tátil háptica e gatilhos adaptáveis dinâmicos',
+        'Compatível nativamente com PS5 e PC via Bluetooth ou USB-C',
+        'Microfone embutido, entrada P2 3.5mm e bateria recarregável',
+        'Acabamento Midnight Black oficial Sony'
+      ]
     }
   ],
 
-  // 8-Step Full "Monte Seu PC" Configurator Data with Socket & Wattage Rules
+  // 8-Step Full "Monte Seu PC" Configurator Data with Socket, Wattage & Live FPS Metrics
   pcBuilderSteps: [
     {
       key: 'cpu',
@@ -705,7 +917,8 @@ window.PICHAU_DATA = {
           brand: 'AMD',
           socket: 'AM5',
           watts: 65,
-          spec: 'Socket AM5 • 65W • DDR5',
+          cpuFactor: 1.0,
+          spec: 'Socket AM5 • 65W • DDR5 • Ótimo custo-benefício',
           pixPrice: 1299.90,
           image: 'assets/pichau/cpu_ryzen5.webp'
         },
@@ -715,7 +928,8 @@ window.PICHAU_DATA = {
           brand: 'AMD',
           socket: 'AM5',
           watts: 120,
-          spec: 'Socket AM5 • 120W • 104MB Cache',
+          cpuFactor: 1.24,
+          spec: 'Socket AM5 • 120W • 104MB Cache • Rei em FPS',
           pixPrice: 2699.90,
           image: 'assets/pichau/cpu_ryzen7_7800x3d.webp'
         },
@@ -725,7 +939,8 @@ window.PICHAU_DATA = {
           brand: 'Intel',
           socket: 'LGA1700',
           watts: 145,
-          spec: 'Socket LGA1700 • 20 Núcleos • DDR5',
+          cpuFactor: 1.15,
+          spec: 'Socket LGA1700 • 20 Núcleos • Streaming & Render',
           pixPrice: 2299.90,
           image: 'assets/pichau/cpu_intel_i7.webp'
         }
@@ -797,15 +1012,36 @@ window.PICHAU_DATA = {
     {
       key: 'gpu',
       title: 'Placa de Vídeo',
-      subtitle: 'Defina o poder gráfico em Full HD, 1440p QHD ou 4K com Ray Tracing e DLSS 3.',
+      subtitle: 'Escolha do 1080p custo-benefício ao 4K Ultra com Ray Tracing — veja a estimativa de FPS em tempo real.',
       required: true,
       items: [
+        {
+          id: 'b-gpu-rx7600',
+          title: 'Gigabyte Radeon RX 7600 Gaming OC 8GB GDDR6',
+          brand: 'Gigabyte',
+          watts: 165,
+          fpsBase: { cs2: 245, valorant: 360, warzone: 112, cyberpunk: 78 },
+          spec: '8GB GDDR6 • RDNA 3 • Entrada 1080p Ultra',
+          pixPrice: 1799.90,
+          image: 'assets/pichau/gpu_rx7600_gaming.webp'
+        },
+        {
+          id: 'b-gpu-4060',
+          title: 'ASUS GeForce RTX 4060 Dual OC 8GB GDDR6',
+          brand: 'ASUS',
+          watts: 115,
+          fpsBase: { cs2: 265, valorant: 390, warzone: 124, cyberpunk: 92 },
+          spec: '8GB GDDR6 • DLSS 3 • 1080p / 1440p Eficiente',
+          pixPrice: 2099.90,
+          image: 'assets/pichau/gpu_rtx4060_dual.webp'
+        },
         {
           id: 'b-gpu-4070tis-dual',
           title: 'ASUS GeForce RTX 4070 Ti Super Dual OC 16GB',
           brand: 'ASUS',
           watts: 285,
-          spec: '16GB GDDR6X • 256-bit • DLSS 3.5',
+          fpsBase: { cs2: 380, valorant: 520, warzone: 186, cyberpunk: 138 },
+          spec: '16GB GDDR6X • 256-bit • 1440p / 4K DLSS 3.5',
           pixPrice: 4899.90,
           image: 'assets/pichau/gpu_dual_4070tis.webp'
         },
@@ -814,7 +1050,8 @@ window.PICHAU_DATA = {
           title: 'ASUS ProArt GeForce RTX 4070 Ti Super OC 16GB',
           brand: 'ASUS',
           watts: 285,
-          spec: '16GB GDDR6X • Triple Fan Axial-tech',
+          fpsBase: { cs2: 395, valorant: 540, warzone: 194, cyberpunk: 144 },
+          spec: '16GB GDDR6X • Triple Fan • 4K Ultra & Criação',
           pixPrice: 5299.90,
           image: 'assets/pichau/gpu_proart_4070tis.webp'
         }
@@ -921,6 +1158,15 @@ window.PICHAU_DATA = {
           spec: 'Panorâmico Dual Glass • Suporta WC 360mm',
           pixPrice: 449.90,
           image: 'assets/pichau/pc_cv450.webp'
+        },
+        {
+          id: 'b-case-voyager',
+          title: 'Gabinete Gamer Pichau Voyager One Full-Tower',
+          brand: 'Pichau',
+          watts: 15,
+          spec: 'Full-Tower Design Lab • GPUs até 400mm',
+          pixPrice: 499.90,
+          image: 'assets/pichau/case_voyager_one.webp'
         }
       ]
     }
