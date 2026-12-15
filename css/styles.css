@@ -2212,3 +2212,317 @@ ul {
     flex-direction: column;
   }
 }
+
+/* ==========================================================================
+   Theme Toggle Button (Light / Dark Mode)
+   ========================================================================== */
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
+}
+
+.theme-toggle__sun {
+  display: inline-flex;
+}
+
+.theme-toggle__moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__moon {
+  display: inline-flex;
+}
+
+/* Smooth theme transition on core surfaces */
+body,
+.topbar,
+.header,
+.subnav,
+.hero-card,
+.trust-card,
+.category-chip,
+.product-card,
+.product-card__top,
+.builder-banner,
+.builder-preview,
+.brand-pill,
+.footer,
+.newsletter-bar,
+.drawer,
+.modal {
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+/* ==========================================================================
+   White / Light Mode Palette & Component Overrides
+   ========================================================================== */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces (Soft Cool Alabaster & Pure White Cards for Eye Comfort) */
+  --bg-page: #f3f5f9;
+  --bg-topbar: #e9edf4;
+  --bg-header: #ffffff;
+  --bg-subnav: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f8fafc;
+  --bg-surface-hover: #eef2f8;
+  --bg-input: #f1f5f9;
+
+  /* Crisp Subtle Borders */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.24);
+
+  /* High-Contrast Brand & Semantic Accents on Light Surfaces */
+  --crimson: #e01a38;
+  --crimson-hover: #c81430;
+  --crimson-soft: rgba(224, 26, 56, 0.09);
+  --crimson-border: rgba(224, 26, 56, 0.38);
+
+  --emerald: #059669;
+  --emerald-bright: #047857;
+  --emerald-soft: rgba(5, 150, 105, 0.12);
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Soft Ambient Elevation */
+  --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 12px 30px rgba(15, 23, 42, 0.12);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #e9edf4;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+[data-theme="light"] .topbar__location:hover,
+[data-theme="light"] .header-action:hover,
+[data-theme="light"] .subnav__item:hover,
+[data-theme="light"] .subnav__item.is-active {
+  background-color: rgba(15, 23, 42, 0.055);
+}
+
+[data-theme="light"] .header {
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 12px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .subnav__cta {
+  color: var(--crimson);
+}
+
+[data-theme="light"] .subnav__cta:hover {
+  color: #fff;
+}
+
+[data-theme="light"] .subnav__item {
+  color: #334155;
+}
+
+[data-theme="light"] .subnav__item:hover,
+[data-theme="light"] .subnav__item.is-active {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .hero-card {
+  background: linear-gradient(112deg, #ffffff 0%, #f5f7fc 50%, #ebeff7 100%);
+  border-color: var(--border-default);
+}
+
+[data-theme="light"] .hero-card::before {
+  background: radial-gradient(circle, rgba(224, 26, 56, 0.11) 0%, rgba(14, 165, 233, 0.07) 48%, transparent 72%);
+}
+
+[data-theme="light"] .hero-slide__img {
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
+}
+
+[data-theme="light"] .hero-dot {
+  background-color: rgba(15, 23, 42, 0.2);
+}
+
+[data-theme="light"] .hero-dot.is-active {
+  background-color: var(--crimson);
+}
+
+[data-theme="light"] .hero-arrow {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .hero-arrow:hover {
+  background-color: #ffffff;
+}
+
+[data-theme="light"] .partner-chip {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .partner-chip--intel {
+  background: rgba(0, 113, 197, 0.12);
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.25);
+}
+
+[data-theme="light"] .partner-chip--nvidia {
+  background: rgba(101, 163, 13, 0.14);
+  color: #3f6212;
+  border-color: rgba(77, 124, 15, 0.28);
+}
+
+[data-theme="light"] .partner-chip--amd {
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.25);
+}
+
+[data-theme="light"] .partner-chip--rog {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+[data-theme="light"] .trust-card {
+  color: #1e293b;
+}
+
+[data-theme="light"] .category-chip__img,
+[data-theme="light"] .search-results__thumb {
+  background-color: #eef2f7;
+}
+
+[data-theme="light"] .section-title__sub {
+  color: #475569;
+}
+
+[data-theme="light"] .product-card__top {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef2f7 82%);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .product-card__img {
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.16));
+}
+
+[data-theme="light"] .product-card__title:hover {
+  color: var(--crimson);
+}
+
+[data-theme="light"] .product-badge--shipping {
+  color: #ffffff;
+}
+
+[data-theme="light"] .product-fav-btn {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+[data-theme="light"] .product-fav-btn:hover {
+  background-color: #ffffff;
+  color: var(--crimson);
+}
+
+[data-theme="light"] .product-card__buy.is-added {
+  color: #ffffff;
+}
+
+[data-theme="light"] .btn-secondary {
+  background-color: rgba(15, 23, 42, 0.04);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .builder-banner {
+  background: linear-gradient(125deg, #ffffff 0%, #f4f7fc 58%, #eaf0f8 100%);
+  border-color: var(--border-default);
+}
+
+[data-theme="light"] .builder-preview {
+  background-color: #ffffff;
+  border-color: var(--border-default);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .tier-btn {
+  background-color: #ffffff;
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .tier-btn.is-active {
+  background-color: var(--crimson-soft);
+  color: var(--crimson);
+}
+
+[data-theme="light"] .payment-tag {
+  color: #334155;
+}
+
+[data-theme="light"] .overlay {
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+[data-theme="light"] .icon-close:hover,
+[data-theme="light"] .qty-stepper button:hover {
+  background-color: rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="light"] .shipping-meter__track {
+  background-color: rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="light"] .cart-item__img,
+[data-theme="light"] .qv-img-wrap {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef2f7 85%);
+}
+
+[data-theme="light"] .qv-img-wrap img {
+  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.18));
+}
+
+[data-theme="light"] .coupon-row button {
+  background-color: rgba(15, 23, 42, 0.07);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .coupon-row button:hover {
+  background-color: rgba(15, 23, 42, 0.13);
+}
+

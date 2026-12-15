@@ -801,8 +801,36 @@
     });
   }
 
+  // --- Theme Toggle (Dark / Light Mode) ---
+  function initThemeToggle() {
+    const btn = document.getElementById('theme-toggle-btn');
+    if (!btn) return;
+
+    const applyTheme = (theme, announce = false) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      const isLight = theme === 'light';
+      btn.setAttribute('aria-label', isLight ? 'Alternar para modo escuro' : 'Alternar para modo claro');
+      btn.setAttribute('aria-pressed', String(isLight));
+      try {
+        localStorage.setItem('pichau-theme', theme);
+      } catch (e) {}
+      if (announce) {
+        showToast(isLight ? 'Modo claro ativado' : 'Modo escuro ativado');
+      }
+    };
+
+    const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    applyTheme(current, false);
+
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next, true);
+    });
+  }
+
   // --- Bootstrap ---
   function init() {
+    initThemeToggle();
     renderDailyDeals();
     renderCatalog();
     renderPresetPreview('entry');
