@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pichau — Hardware, PCs Gamer, Periféricos e Monitores</title>
+  <meta name="description" content="A nova experiência Pichau: hardware de alta performance, PCs montados sob medida, monitores e periféricos gamer com até 15% de desconto no PIX e envio rápido para todo o Brasil." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d111d'/%3E%3Ctext x='7' y='23' font-family='sans-serif' font-weight='800' font-size='20' fill='%23f8fafc'%3EP%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23e61e3c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 1. Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <nav class="topbar__group topbar__group--hide-sm" aria-label="Links institucionais">
+        <a href="#footer" class="topbar__link">Nossas Lojas</a>
+        <span class="topbar__dot">•</span>
+        <a href="#footer" class="topbar__link">Atendimento</a>
+        <span class="topbar__dot">•</span>
+        <a href="#footer" class="topbar__link" id="track-order-link">Rastrear Pedido</a>
+        <span class="topbar__dot">•</span>
+        <button type="button" class="topbar__link" data-open-builder>Monte Seu PC</button>
+        <span class="topbar__dot">•</span>
+        <a href="#footer" class="topbar__link">Baixe o App</a>
+      </nav>
+
+      <div class="topbar__group">
+        <a href="#footer" class="topbar__link topbar__group--hide-sm">Vendas Corporativas</a>
+        <span class="topbar__dot topbar__group--hide-sm">•</span>
+        <a href="#ofertas" class="topbar__link">
+          Ofertas do Dia
+          <svg class="topbar__bolt" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>
+          </svg>
+        </a>
+        <span class="topbar__dot">|</span>
+        <button type="button" class="topbar__location" id="open-cep-btn" aria-label="Alterar endereço de entrega">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Entregar em: <strong id="current-location-label">São Paulo, SP (01310-100)</strong></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Pichau — Página Inicial">
+        <span class="brand__wordmark">Pichau</span>
+      </a>
+
+      <!-- Unified Search Bar -->
+      <div class="search-wrap" id="search-wrap">
+        <form class="search-bar" id="search-form" role="search">
+          <div class="search-bar__category">
+            <label for="search-category-select" class="sr-only">Categoria</label>
+            <select id="search-category-select" class="search-bar__select">
+              <option value="all">Categorias</option>
+              <option value="gpu">Placas de Vídeo</option>
+              <option value="cpu">Processadores</option>
+              <option value="monitors">Monitores</option>
+              <option value="pcs">PCs Prontos</option>
+              <option value="notebooks">Notebooks</option>
+              <option value="peripherals">Periféricos</option>
+              <option value="chairs">Cadeiras Gamer</option>
+            </select>
+            <svg class="search-bar__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+          <label for="search-input" class="sr-only">Buscar produtos</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-bar__input"
+            placeholder="Buscar hardware, periféricos, notebooks, PCs gamers..."
+            autocomplete="off"
+          />
+          <button type="submit" class="search-bar__submit" aria-label="Buscar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+        </form>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Sugestões de busca"></div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header__actions">
+        <button type="button" class="header-action" id="account-btn" aria-label="Minha Conta">
+          <span class="header-action__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+            </svg>
+          </span>
+          <span class="header-action__text header-action__text--hide-sm">
+            <span class="header-action__sub">Olá, entre ou cadastre-se</span>
+            <span class="header-action__main">Minha Conta</span>
+          </span>
+        </button>
+
+        <button type="button" class="header-action" id="open-favorites-btn" aria-label="Abrir favoritos">
+          <span class="header-action__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span class="header-action__badge is-empty" id="fav-count-badge">0</span>
+          </span>
+          <span class="header-action__text header-action__text--hide-sm">
+            <span class="header-action__main">Favoritos</span>
+          </span>
+        </button>
+
+        <button type="button" class="header-action" id="open-cart-btn" aria-label="Abrir carrinho de compras">
+          <span class="header-action__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="21" r="1"/>
+              <circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="header-action__badge is-empty" id="cart-count-badge">0</span>
+          </span>
+          <span class="header-action__text">
+            <span class="header-action__main">Carrinho</span>
+            <span class="header-action__cart-val" id="header-cart-total">R$ 0,00 (0)</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sub-Navigation Bar -->
+  <nav class="subnav" aria-label="Departamentos principais">
+    <div class="container subnav__inner">
+      <button type="button" class="subnav__cta" data-open-builder>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+          <rect x="9" y="9" width="6" height="6"/>
+          <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
+        </svg>
+        Monte seu PC
+      </button>
+
+      <div class="subnav__list">
+        <button type="button" class="subnav__item" data-filter-cat="gpu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+          </svg>
+          Hardware
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="pcs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+          Computadores
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="notebooks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+          </svg>
+          Notebooks
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="monitors">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+          Monitores
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="peripherals">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+          </svg>
+          Periféricos
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="chairs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="5" y="11" width="14" height="6" rx="2"/><path d="M12 17v4M8 21h8"/>
+          </svg>
+          Cadeiras Gamer
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="all">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="6"/>
+          </svg>
+          Consoles &amp; Games
+        </button>
+        <button type="button" class="subnav__item" data-filter-cat="all">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" x2="7.01" y1="7" y2="7"/>
+          </svg>
+          Outlet
+        </button>
+        <a href="#ofertas" class="subnav__item subnav__item--hot">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+          Super Ofertas
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- 4. Hero Banner Carousel -->
+    <section class="hero-section" aria-label="Destaques em promoção">
+      <div class="container">
+        <div class="hero-card" id="hero-carousel">
+          <div class="hero-slides">
+            <!-- Slide 1 (Matches Reimagined Design) -->
+            <article class="hero-slide is-active" data-slide="0">
+              <div class="hero-slide__content">
+                <span class="hero-slide__eyebrow">SEMANA GAMER PICHAU | ATÉ 45% OFF</span>
+                <h1 class="hero-slide__title">O SETUP DOS SEUS SONHOS ESTÁ AQUI</h1>
+                <p class="hero-slide__desc">
+                  Os melhores componentes, PCs montados com frete rápido e até 15% de desconto no PIX.
+                </p>
+                <div class="hero-slide__actions">
+                  <a href="#ofertas" class="btn-primary">
+                    Ver Ofertas
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="hero-slide__visual">
+                <img
+                  src="assets/hero_setup.webp"
+                  alt="PC Gamer Pichau com iluminação RGB, placa de vídeo RTX e monitor gamer"
+                  class="hero-slide__img"
+                />
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="hero-slide" data-slide="1">
+              <div class="hero-slide__content">
+                <span class="hero-slide__eyebrow">PLACAS DE VÍDEO | LINHA GEFORCE RTX</span>
+                <h2 class="hero-slide__title">RAY TRACING E DLSS 3.5 NO MÁXIMO</h2>
+                <p class="hero-slide__desc">
+                  Performance extrema em 1440p e 4K com estoque imediato, garantia nacional e envio expresso.
+                </p>
+                <div class="hero-slide__actions">
+                  <button type="button" class="btn-primary" data-filter-cat="gpu">
+                    Explorar GPUs
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-slide__visual">
+                <img
+                  src="assets/gpu_rtx4070.webp"
+                  alt="Placa de vídeo triple-fan GeForce RTX em estúdio escuro"
+                  class="hero-slide__img"
+                />
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="hero-slide" data-slide="2">
+              <div class="hero-slide__content">
+                <span class="hero-slide__eyebrow">MONTE SEU PC | MONTAGEM GRÁTIS</span>
+                <h2 class="hero-slide__title">PERSONALIZE CADA PEÇA DO SEU PC</h2>
+                <p class="hero-slide__desc">
+                  Validação automática de compatibilidade, cable management profissional e teste de estresse antes do envio.
+                </p>
+                <div class="hero-slide__actions">
+                  <button type="button" class="btn-primary" data-open-builder>
+                    Abrir Configurador
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-slide__visual">
+                <img
+                  src="assets/pc_apollo.webp"
+                  alt="Gabinete gamer montado profissionalmente com water cooler e RGB"
+                  class="hero-slide__img"
+                />
+              </div>
+            </article>
+          </div>
+
+          <!-- Hero Controls -->
+          <div class="hero-controls">
+            <div class="hero-dots" role="tablist" aria-label="Slides do destaque">
+              <button type="button" class="hero-dot is-active" data-goto-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="hero-dot" data-goto-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="hero-dot" data-goto-slide="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="hero-arrows">
+              <button type="button" class="hero-arrow" id="hero-prev" aria-label="Slide anterior">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button type="button" class="hero-arrow" id="hero-next" aria-label="Próximo slide">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Partner Hardware Badges -->
+          <div class="hero-partners" aria-label="Parceiros oficiais">
+            <span class="partner-chip partner-chip--intel">INTEL CORE</span>
+            <span class="partner-chip partner-chip--nvidia">GEFORCE RTX</span>
+            <span class="partner-chip partner-chip--amd">AMD RYZEN</span>
+            <span class="partner-chip partner-chip--rog">ROG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Trust / Benefits Strip -->
+    <section class="trust-section" aria-label="Benefícios da loja">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card">
+            <span class="trust-card__icon trust-card__icon--pix">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.5 16.5 7 12 11.5 7.5 7 12 2.5Zm0 10L16.5 17 12 21.5 7.5 17 12 12.5ZM2.5 12 7 7.5 11.5 12 7 16.5 2.5 12Zm10 0L17 7.5 21.5 12 17 16.5 12.5 12Z"/>
+              </svg>
+            </span>
+            <span>Pix com 15% de Desconto</span>
+          </div>
+          <div class="trust-card">
+            <span class="trust-card__icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+            </span>
+            <span>Até 12x Sem Juros</span>
+          </div>
+          <div class="trust-card">
+            <span class="trust-card__icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <span>Montagem Profissional Grátis</span>
+          </div>
+          <div class="trust-card">
+            <span class="trust-card__icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+              </svg>
+            </span>
+            <span>Envio Rápido para todo o Brasil</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Quick Visual Category Strip -->
+    <section class="categories-section" aria-label="Categorias rápidas">
+      <div class="container">
+        <div class="categories-grid" id="quick-categories">
+          <button type="button" class="category-chip" data-filter-cat="gpu">
+            <img src="assets/gpu_rtx4070.webp" alt="Placas de Vídeo" class="category-chip__img" />
+            <span class="category-chip__label">Placas de Vídeo</span>
+          </button>
+          <button type="button" class="category-chip" data-filter-cat="cpu">
+            <img src="assets/cpu_ryzen7.webp" alt="Processadores" class="category-chip__img" />
+            <span class="category-chip__label">Processadores</span>
+          </button>
+          <button type="button" class="category-chip" data-filter-cat="notebooks">
+            <img src="assets/notebook_gamer.webp" alt="Notebooks" class="category-chip__img" />
+            <span class="category-chip__label">Notebooks</span>
+          </button>
+          <button type="button" class="category-chip" data-filter-cat="monitors">
+            <img src="assets/monitor_centauri.webp" alt="Monitores" class="category-chip__img" />
+            <span class="category-chip__label">Monitores</span>
+          </button>
+          <button type="button" class="category-chip" data-filter-cat="peripherals">
+            <img src="assets/peripherals_kit.webp" alt="Periféricos" class="category-chip__img" />
+            <span class="category-chip__label">Periféricos</span>
+          </button>
+          <button type="button" class="category-chip" data-filter-cat="pcs">
+            <img src="assets/pc_apollo.webp" alt="PCs Prontos" class="category-chip__img" />
+            <span class="category-chip__label">PCs Prontos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Ofertas do Dia · Tempo Limitado -->
+    <section class="section" id="ofertas" aria-labelledby="ofertas-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <h2 class="section-title" id="ofertas-heading">
+              Ofertas do Dia <span class="section-title__dot">•</span> <span class="section-title__sub">Tempo Limitado</span>
+              <svg class="topbar__bolt" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>
+              </svg>
+            </h2>
+          </div>
+
+          <div class="countdown" aria-label="Tempo restante das ofertas">
+            <span class="countdown__label">Termina em</span>
+            <span id="deal-countdown">03:42:18</span>
+          </div>
+        </div>
+
+        <div class="product-grid" id="daily-deals-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Explorar Catálogo (Clean Filterable Grid) -->
+    <section class="section" id="catalogo" aria-labelledby="catalogo-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="catalogo-heading">Destaques do Catálogo</h2>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="catalog-filter-tabs" role="tablist" aria-label="Filtrar produtos por categoria">
+            <button type="button" class="filter-tab is-active" data-cat="all" role="tab" aria-selected="true">Todos</button>
+            <button type="button" class="filter-tab" data-cat="gpu" role="tab">Placas de Vídeo</button>
+            <button type="button" class="filter-tab" data-cat="cpu" role="tab">Processadores</button>
+            <button type="button" class="filter-tab" data-cat="monitors" role="tab">Monitores</button>
+            <button type="button" class="filter-tab" data-cat="pcs" role="tab">PCs Prontos</button>
+            <button type="button" class="filter-tab" data-cat="notebooks" role="tab">Notebooks</button>
+            <button type="button" class="filter-tab" data-cat="peripherals" role="tab">Periféricos</button>
+            <button type="button" class="filter-tab" data-cat="chairs" role="tab">Cadeiras</button>
+          </div>
+
+          <div class="sort-control">
+            <label for="catalog-sort">Ordenar:</label>
+            <select id="catalog-sort" class="sort-select">
+              <option value="featured">Mais Relevantes</option>
+              <option value="price-asc">Menor Preço no PIX</option>
+              <option value="price-desc">Maior Preço no PIX</option>
+              <option value="rating">Melhor Avaliados</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="catalog-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Monte Seu PC Feature Showcase -->
+    <section class="section" id="monte-seu-pc" aria-labelledby="builder-heading">
+      <div class="container">
+        <div class="builder-banner">
+          <div>
+            <p class="builder-banner__eyebrow">MONTE SEU PC • COMPATIBILIDADE GARANTIDA</p>
+            <h2 class="builder-banner__title" id="builder-heading">Escolha o nível de performance. Nós montamos sem custo extra.</h2>
+            <p class="builder-banner__desc">
+              Selecione um ponto de partida equilibrado pelos nossos engenheiros de hardware ou personalize cada componente no configurador completo.
+            </p>
+            <div class="builder-tiers" id="preset-tiers">
+              <button type="button" class="tier-btn is-active" data-tier="entry">1080p Competitivo</button>
+              <button type="button" class="tier-btn" data-tier="mid">1440p QHD Ultra</button>
+              <button type="button" class="tier-btn" data-tier="high">4K Entusiasta</button>
+            </div>
+            <div class="hero-slide__actions">
+              <button type="button" class="btn-primary" id="add-preset-cart-btn">Adicionar Setup ao Carrinho</button>
+              <button type="button" class="btn-secondary" data-open-builder>Personalizar Peças</button>
+            </div>
+          </div>
+
+          <div class="builder-preview" id="preset-preview">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Official Brands Strip -->
+    <section class="section" aria-label="Marcas parceiras">
+      <div class="container">
+        <div class="brands-strip">
+          <div class="brand-pill">NVIDIA</div>
+          <div class="brand-pill">AMD</div>
+          <div class="brand-pill">INTEL</div>
+          <div class="brand-pill">ASUS ROG</div>
+          <div class="brand-pill">CORSAIR</div>
+          <div class="brand-pill">LOGITECH G</div>
+          <div class="brand-pill">KINGSTON</div>
+          <div class="brand-pill">MANCER</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Structured Footer -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="newsletter-bar">
+        <div>
+          <h3 class="newsletter-bar__title">Receba ofertas exclusivas antes de acabar</h3>
+          <p class="newsletter-bar__desc">Alertas semanais de queda de preço em GPUs, processadores e setups prontos — sem spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Seu e-mail</label>
+          <input type="email" id="newsletter-email" class="newsletter-form__input" placeholder="seu@email.com.br" required />
+          <button type="submit" class="btn-primary">Cadastrar</button>
+        </form>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-col__title">Departamentos</h4>
+          <ul class="footer-col__list">
+            <li><button type="button" class="footer-col__link" data-filter-cat="gpu">Placas de Vídeo</button></li>
+            <li><button type="button" class="footer-col__link" data-filter-cat="cpu">Processadores</button></li>
+            <li><button type="button" class="footer-col__link" data-filter-cat="pcs">PCs Gamer Prontos</button></li>
+            <li><button type="button" class="footer-col__link" data-filter-cat="monitors">Monitores Gamer</button></li>
+            <li><button type="button" class="footer-col__link" data-filter-cat="peripherals">Periféricos</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col__title">Institucional</h4>
+          <ul class="footer-col__list">
+            <li><a href="#top" class="footer-col__link">Sobre a Pichau</a></li>
+            <li><a href="#top" class="footer-col__link">Nossas Lojas Físicas</a></li>
+            <li><a href="#top" class="footer-col__link">Política de Garantia e RMA</a></li>
+            <li><a href="#top" class="footer-col__link">Política de Privacidade</a></li>
+            <li><a href="#top" class="footer-col__link">Vendas Corporativas B2B</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col__title">Atendimento</h4>
+          <ul class="footer-col__list">
+            <li><span class="footer-col__link">Seg a Sex • 08h às 19h</span></li>
+            <li><span class="footer-col__link">Sábado • 09h às 13h</span></li>
+            <li><span class="footer-col__link">SAC: (47) 3305-5150</span></li>
+            <li><span class="footer-col__link">sac@pichau.com.br</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col__title">Pagamento &amp; Segurança</h4>
+          <div class="payment-tags">
+            <span class="payment-tag payment-tag--pix">PIX 15% OFF</span>
+            <span class="payment-tag">VISA</span>
+            <span class="payment-tag">MASTERCARD</span>
+            <span class="payment-tag">ELO</span>
+            <span class="payment-tag">BOLETO</span>
+          </div>
+          <p class="footer-col__link">Ambiente 100% criptografado com certificado SSL 256-bit.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="brand__wordmark" style="font-size: 20px;">Pichau</span>
+        <span>PICHAU INFORMÁTICA • CNPJ 09.376.495/0001-22 • Joinville, SC</span>
+        <span>Redesign conceitual focado em hierarquia visual e conforto ocular</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="drawer__header">
+      <h2 class="drawer__title">
+        Seu Carrinho
+        <span class="product-card__pix-pill" id="drawer-cart-count">0 itens</span>
+      </h2>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar carrinho">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="cart-drawer-body"></div>
+    <div class="drawer__footer" id="cart-drawer-footer"></div>
+  </aside>
+
+  <!-- Favorites Slide-Over Drawer -->
+  <aside class="drawer" id="favorites-drawer" aria-label="Meus favoritos" aria-hidden="true">
+    <div class="drawer__header">
+      <h2 class="drawer__title">Meus Favoritos</h2>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar favoritos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="favorites-drawer-body"></div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" aria-hidden="true">
+    <div class="modal__header">
+      <h2 class="drawer__title" id="qv-modal-heading">Detalhes do Produto</h2>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="product-modal-body"></div>
+  </div>
+
+  <!-- Interactive PC Builder Modal -->
+  <div class="modal" id="builder-modal" role="dialog" aria-modal="true" aria-labelledby="builder-modal-title" aria-hidden="true">
+    <div class="modal__header">
+      <h2 class="drawer__title" id="builder-modal-title">Monte Seu PC • Configurador Rápido</h2>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar configurador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="builder-form-grid">
+        <div class="builder-field">
+          <label for="pick-cpu">Processador (CPU)</label>
+          <select id="pick-cpu"></select>
+        </div>
+        <div class="builder-field">
+          <label for="pick-gpu">Placa de Vídeo (GPU)</label>
+          <select id="pick-gpu"></select>
+        </div>
+        <div class="builder-field">
+          <label for="pick-ram">Memória RAM &amp; Armazenamento</label>
+          <select id="pick-ram"></select>
+        </div>
+        <div class="builder-field">
+          <label for="pick-case">Gabinete &amp; Fonte Certificada 80 Plus</label>
+          <select id="pick-case"></select>
+        </div>
+      </div>
+
+      <div class="builder-total-box">
+        <div>
+          <div class="product-card__pix-row">
+            <span class="builder-preview__price" id="builder-modal-pix">R$ 0,00</span>
+            <span class="product-card__pix-pill">no PIX (15% OFF)</span>
+          </div>
+          <p class="builder-preview__sub" id="builder-modal-installments">Montagem profissional grátis inclusa</p>
+        </div>
+        <button type="button" class="btn-primary" id="builder-add-cart-btn">Adicionar PC ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CEP Location Modal -->
+  <div class="modal modal--sm" id="cep-modal" role="dialog" aria-modal="true" aria-labelledby="cep-modal-title" aria-hidden="true">
+    <div class="modal__header">
+      <h2 class="drawer__title" id="cep-modal-title">Endereço de Entrega</h2>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px;">
+        Informe seu CEP para calcular prazos reais e exibir disponibilidade de entrega expressa.
+      </p>
+      <form id="cep-form" style="display: grid; gap: 12px;">
+        <div class="builder-field">
+          <label for="cep-input">CEP</label>
+          <input type="text" id="cep-input" class="newsletter-form__input" placeholder="01310-100" maxlength="9" required style="width: 100%;" />
+        </div>
+        <div class="builder-field">
+          <label for="city-select">Cidade / UF</label>
+          <select id="city-select">
+            <option value="São Paulo, SP">São Paulo, SP</option>
+            <option value="Joinville, SC">Joinville, SC</option>
+            <option value="Curitiba, PR">Curitiba, PR</option>
+            <option value="Rio de Janeiro, RJ">Rio de Janeiro, RJ</option>
+            <option value="Belo Horizonte, MG">Belo Horizonte, MG</option>
+            <option value="Porto Alegre, RS">Porto Alegre, RS</option>
+            <option value="Florianópolis, SC">Florianópolis, SC</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">Confirmar Localização</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
