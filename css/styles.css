@@ -161,14 +161,14 @@ ul {
   align-items: center;
   justify-content: space-between;
   min-height: 36px;
-  gap: 16px;
+  gap: 12px;
 }
 
 .topbar__group {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 9px;
+  flex-wrap: nowrap;
 }
 
 .topbar__link {
