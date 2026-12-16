@@ -3186,6 +3186,41 @@
     });
   }
 
+  function initCaseStudyDisclaimer() {
+    const modal = document.getElementById('disclaimer-modal');
+    if (!modal) return;
+
+    const markAck = () => {
+      try {
+        sessionStorage.setItem('pichau-disclaimer-ack', '1');
+      } catch (e) {}
+    };
+
+    document.getElementById('disclaimer-accept-btn')?.addEventListener('click', markAck);
+    modal.querySelectorAll('[data-close-all]').forEach((btn) => btn.addEventListener('click', markAck));
+    overlay?.addEventListener('click', () => {
+      if (modal.classList.contains('is-open')) markAck();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) markAck();
+    });
+
+    document.getElementById('open-disclaimer-btn')?.addEventListener('click', () => {
+      openOverlayElement(modal);
+    });
+
+    let acknowledged = false;
+    try {
+      acknowledged = sessionStorage.getItem('pichau-disclaimer-ack') === '1';
+    } catch (e) {}
+
+    if (!acknowledged) {
+      setTimeout(() => {
+        if (!activeOverlayEl) openOverlayElement(modal);
+      }, 280);
+    }
+  }
+
   // --- Bootstrap ---
   function init() {
     initThemeToggle();
@@ -3203,6 +3238,7 @@
     startHeroAutoPlay();
     startCountdown();
     handleRouteChange();
+    initCaseStudyDisclaimer();
   }
 
   document.addEventListener('DOMContentLoaded', init);

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=p4" />
+  <link rel="stylesheet" href="css/styles.css?v=p5" />
   <script>
     (function () {
       try {
@@ -718,7 +718,10 @@
           <img src="assets/pichau/pichau-wordmark-white.webp" alt="Pichau" class="brand__logo brand__logo--footer brand__logo--dark" width="96" height="22" />
           <img src="assets/pichau/pichau-wordmark-red.webp" alt="Pichau" class="brand__logo brand__logo--footer brand__logo--light" width="96" height="22" />
         </a>
-        <span>Redesign conceitual independente de UI/UX • Sem vínculo comercial com a Pichau Informática</span>
+        <span>
+          Case Study independente de UI/UX • Sem vínculo com a Pichau •
+          <button type="button" class="footer-col__link" id="open-disclaimer-btn" style="display: inline; text-decoration: underline; font-weight: 600;">Aviso Legal &amp; Contato</button>
+        </span>
         <a href="#/antes-depois" class="footer-col__link" style="font-weight: 600;">Ver comparativo Antes × Depois →</a>
       </div>
     </div>
@@ -833,13 +836,69 @@
     </div>
   </div>
 
+  <!-- Case Study Legal Disclaimer Modal -->
+  <div class="modal modal--sm disclaimer-modal" id="disclaimer-modal" role="dialog" aria-modal="true" aria-labelledby="disclaimer-modal-title" aria-hidden="true">
+    <div class="modal__header">
+      <div class="disclaimer-modal__head">
+        <span class="disclaimer-modal__pill">Case Study • UI/UX</span>
+        <h2 class="drawer__title" id="disclaimer-modal-title">Aviso Importante</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-all aria-label="Fechar aviso">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body disclaimer-modal__body">
+      <p class="disclaimer-modal__lead">
+        <strong>Este NÃO é o site oficial da Pichau.</strong> Trata-se de um <strong>Case Study conceitual independente de UI/UX</strong> criado exclusivamente para fins de estudo e portfólio — nenhuma compra, pagamento ou envio real é processado aqui.
+      </p>
+
+      <a
+        href="https://www.pichau.com.br/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="disclaimer-official-box"
+      >
+        <div>
+          <span class="disclaimer-official-box__label">Procurando a loja oficial?</span>
+          <strong class="disclaimer-official-box__url">www.pichau.com.br</strong>
+        </div>
+        <span class="disclaimer-official-box__arrow" aria-hidden="true">Acessar oficial ↗</span>
+      </a>
+
+      <div class="disclaimer-contact-box">
+        <p class="disclaimer-contact-box__title">Contato / Solicitação de Remoção</p>
+        <p class="disclaimer-contact-box__desc">
+          Caso a equipe da Pichau deseje a remoção deste projeto ou de quaisquer ativos visuais utilizados neste estudo, basta entrar em contato:
+        </p>
+        <div class="disclaimer-contact-links">
+          <a href="https://instagram.com/dev.ropelato" target="_blank" rel="noopener noreferrer" class="disclaimer-contact-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+            <span>@dev.ropelato</span>
+          </a>
+          <a href="mailto:r.ropelato@proton.me" class="disclaimer-contact-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>r.ropelato@proton.me</span>
+          </a>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="disclaimer-accept-btn" data-close-all style="width: 100%; justify-content: center;">
+        Entendi, explorar o Case Study →
+      </button>
+    </div>
+  </div>
+
   <!-- Floating Side-by-Side Compare Tray -->
   <div class="compare-tray" id="compare-tray" aria-live="polite"></div>
 
   <!-- Toast Notifications -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script src="js/data.js?v=p3"></script>
-  <script src="js/app.js?v=p3"></script>
+  <script src="js/data.js?v=p5"></script>
+  <script src="js/app.js?v=p5"></script>
 </body>
 </html>
