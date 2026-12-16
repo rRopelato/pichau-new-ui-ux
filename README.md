@@ -7,7 +7,7 @@ Aqui eu tentei manter a identidade da loja, mas limpando a poluição visual e d
 - **Demo:** [portfolio.ropelato.dev.br/pichau-new-ui-ux](https://portfolio.ropelato.dev.br/pichau-new-ui-ux/)
 - **Vídeos:** [1080p](demo/pichau-redesign-showcase-1080p.mp4) · [720p](demo/pichau-redesign-showcase-720p.mp4)
 
-*Projeto independente de estudo de UI/UX, sem vínculo com a Pichau Informática.*
+*Projeto independente de estudo de UI/UX, sem vínculo com a Pichau Informática. **Todos os direitos reservados sobre o conceito visual, layout e código-fonte:** mesmo sendo um Case Study, não é permitida a cópia, reprodução ou uso comercial (inclusive pela própria Pichau) sem autorização prévia do autor (`@dev.ropelato` / `r.ropelato@proton.me`).*
 
 ---
 
