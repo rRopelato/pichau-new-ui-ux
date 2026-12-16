@@ -711,11 +711,16 @@
       </div>
 
       <div class="category-layout">
-        <!-- Sidebar Filters -->
-        <aside class="filter-sidebar" aria-label="Filtros do catálogo">
+        <!-- Sidebar Filters (Slide-over drawer on <=1080px) -->
+        <aside class="filter-sidebar" id="cat-filter-sidebar" aria-label="Filtros do catálogo">
           <div class="filter-sidebar__head">
             <h2 class="filter-sidebar__title">Filtros</h2>
-            <button type="button" class="filter-sidebar__clear" id="cat-clear-filters">Limpar tudo</button>
+            <div class="filter-sidebar__head-actions">
+              <button type="button" class="filter-sidebar__clear" id="cat-clear-filters">Limpar tudo</button>
+              <button type="button" class="icon-close filter-sidebar__close" id="cat-close-filters" aria-label="Fechar filtros">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
           </div>
 
           <div class="filter-block">
@@ -779,11 +784,24 @@
               </label>
             </div>
           </div>
+
+          <div class="filter-sidebar__mobile-footer">
+            <button type="button" class="btn-primary" id="cat-apply-filters" style="width: 100%; justify-content: center;">
+              Ver ${total} ${total === 1 ? 'produto' : 'produtos'}
+            </button>
+          </div>
         </aside>
 
         <!-- Main Results + Pagination -->
         <div>
           <div class="cat-controls">
+            <button type="button" class="cat-filter-trigger" id="cat-open-filters-btn" aria-controls="cat-filter-sidebar" aria-expanded="${Boolean(state.mobileFiltersOpen)}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+              <span>Filtrar</span>
+              ${chips.length ? `<span class="cat-filter-trigger__badge">${chips.length}</span>` : ''}
+            </button>
             <div class="active-chips">
               ${
                 chips.length
@@ -860,6 +878,21 @@
     `;
 
     // Bind Category Page Controls
+    const sidebarEl = root.querySelector('#cat-filter-sidebar');
+    const openFiltersBtn = root.querySelector('#cat-open-filters-btn');
+    if (state.mobileFiltersOpen && sidebarEl && window.innerWidth <= 1080) {
+      openOverlayElement(sidebarEl, { preserveTrigger: true });
+    }
+
+    openFiltersBtn?.addEventListener('click', () => {
+      state.mobileFiltersOpen = true;
+      openFiltersBtn.setAttribute('aria-expanded', 'true');
+      if (sidebarEl) openOverlayElement(sidebarEl);
+    });
+
+    root.querySelector('#cat-close-filters')?.addEventListener('click', () => closeAllModals());
+    root.querySelector('#cat-apply-filters')?.addEventListener('click', () => closeAllModals());
+
     const clearAll = () => {
       state.catBrands.clear();
       state.catPriceRange = 'all';
@@ -1042,6 +1075,10 @@
       </div>
 
       <!-- 8-Step Interactive Stepper -->
+      <div class="builder-stepper-hint" aria-hidden="true">
+        <span>Etapa <strong>${state.builderStepIdx + 1}</strong> de ${pcBuilderSteps.length} • ${currentStep.title}</span>
+        <span>Deslize para navegar ↔</span>
+      </div>
       <div class="builder-stepper" role="tablist" aria-label="Etapas de montagem do PC">
         ${pcBuilderSteps
           .map((step, idx) => {
@@ -1336,6 +1373,13 @@
       renderBuilderPage();
       showToast('Configuração limpa. Escolha seu processador para começar.');
     });
+
+    if (window.innerWidth <= 1080) {
+      const activePill = root.querySelector('.builder-stepper .step-pill.is-active');
+      if (activePill && typeof activePill.scrollIntoView === 'function') {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
   }
 
   // ==========================================================================
@@ -2833,23 +2877,81 @@
   }
 
   const overlay = document.getElementById('overlay');
+  let activeOverlayEl = null;
+  let lastFocusedBeforeOverlay = null;
 
-  function closeAllModals() {
-    overlay.classList.remove('is-open');
-    document.querySelectorAll('.drawer, .modal').forEach((el) => {
-      el.classList.remove('is-open');
-      el.setAttribute('aria-hidden', 'true');
+  function getFocusableElements(container) {
+    if (!container) return [];
+    const selector = [
+      'a[href]',
+      'button:not([disabled])',
+      'input:not([disabled]):not([type="hidden"])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])'
+    ].join(', ');
+    return Array.from(container.querySelectorAll(selector)).filter((el) => {
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
     });
-    document.getElementById('search-results')?.classList.remove('is-open');
-    document.body.style.overflow = '';
   }
 
-  function openOverlayElement(el) {
-    closeAllModals();
+  function closeAllModals(options = {}) {
+    const restoreFocus = options && options.restoreFocus === false ? false : true;
+    const prevTrigger = lastFocusedBeforeOverlay;
+    const hadOpen = Boolean(activeOverlayEl) || overlay.classList.contains('is-open');
+
+    overlay.classList.remove('is-open');
+    document.querySelectorAll('.drawer, .modal, .filter-sidebar.is-open').forEach((el) => {
+      el.classList.remove('is-open');
+      if (el.classList.contains('drawer') || el.classList.contains('modal')) {
+        el.setAttribute('aria-hidden', 'true');
+      }
+    });
+    const filterTrigger = document.getElementById('cat-open-filters-btn');
+    if (filterTrigger) filterTrigger.setAttribute('aria-expanded', 'false');
+    if (!options || !options.keepMobileFilterState) {
+      state.mobileFiltersOpen = false;
+    }
+    document.getElementById('search-results')?.classList.remove('is-open');
+    document.body.style.overflow = '';
+    activeOverlayEl = null;
+
+    if (restoreFocus && hadOpen && prevTrigger && document.contains(prevTrigger)) {
+      lastFocusedBeforeOverlay = null;
+      try {
+        prevTrigger.focus();
+      } catch (e) {}
+    } else if (restoreFocus) {
+      lastFocusedBeforeOverlay = null;
+    }
+  }
+
+  function openOverlayElement(el, options = {}) {
+    if (!el) return;
+    if (!options.preserveTrigger) {
+      lastFocusedBeforeOverlay = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
+    closeAllModals({ restoreFocus: false, keepMobileFilterState: Boolean(options.preserveTrigger) });
     overlay.classList.add('is-open');
     el.classList.add('is-open');
-    el.setAttribute('aria-hidden', 'false');
+    if (el.classList.contains('drawer') || el.classList.contains('modal')) {
+      el.setAttribute('aria-hidden', 'false');
+    }
     document.body.style.overflow = 'hidden';
+    activeOverlayEl = el;
+
+    if (!options.preserveTrigger) {
+      requestAnimationFrame(() => {
+        const focusables = getFocusableElements(el);
+        if (focusables.length > 0) {
+          focusables[0].focus();
+        } else {
+          el.setAttribute('tabindex', '-1');
+          el.focus();
+        }
+      });
+    }
   }
 
   function initThemeToggle() {
@@ -2878,10 +2980,37 @@
 
   function bindEvents() {
     window.addEventListener('hashchange', handleRouteChange);
-    overlay.addEventListener('click', closeAllModals);
+    overlay.addEventListener('click', () => closeAllModals());
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllModals();
+      if (e.key === 'Escape') {
+        if (activeOverlayEl || overlay.classList.contains('is-open')) {
+          e.preventDefault();
+          closeAllModals();
+        }
+        return;
+      }
+
+      if (e.key === 'Tab' && activeOverlayEl) {
+        const focusables = getFocusableElements(activeOverlayEl);
+        if (!focusables.length) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !activeOverlayEl.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !activeOverlayEl.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     });
 
     document.addEventListener('click', (e) => {
