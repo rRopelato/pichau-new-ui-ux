@@ -10,7 +10,7 @@ Reimaginação conceitual completa da loja **Pichau**, construída em **Vanilla 
 
 - **Comparativo Interativo "Antes × Depois" (`#/antes-depois`)**: slider interativo comparando a homepage original da Pichau com a reimaginação, acompanhado dos 4 pilares visuais do redesign.
 - **Dark Mode real (*midnight slate*) + White Mode nativo**: alternância instantânea sem flash visual (`data-theme` persistido em `localStorage`), com logo oficial da Pichau adaptada automaticamente para ambos os temas.
-- **Zero quadrados brancos**: todos os 28 produtos oficiais do catálogo Pichau tiveram o fundo branco removido com anti-aliasing suave, integrados em palcos radiais.
+- **Zero quadrados brancos**: todos os 40 produtos oficiais do catálogo Pichau tiveram o fundo branco removido com anti-aliasing suave, integrados em palcos radiais.
 - **Hierarquia tipográfica e de preço**: destaque limpo para o preço no PIX (verde esmeralda com pill dedicada), preço original discreto e parcelamento em 12x com `tabular-nums`.
 - **Navegação multi-página completa (Hash Router)**:
   - **Menu lateral de Departamentos** com acordeão de subcategorias e contagem real.
@@ -20,11 +20,11 @@ Reimaginação conceitual completa da loja **Pichau**, construída em **Vanilla 
   - **Checkout (`#/checkout`)**, **Minha Conta (`#/conta`)** e **Rastrear Pedido (`#/rastreio`)**: pedidos concluídos no checkout ficam salvos em `localStorage`, aparecem em **Meus Pedidos** e geram timeline de rastreio interativa (além do código de exemplo `#PCH-2026-8421`).
   - **Persistência total em `localStorage`**: carrinho, favoritos, cupom (`PICHAU5`), CEP/cidade, peças do Monte Seu PC, pedidos e conta visitante permanecem salvos entre reloads.
   - **Busca inteligente tolerante a acentos** e modais institucionais funcionais (*Nossas Lojas*, *Atendimento*, *Vendas Corporativas*, *App* e *Garantia/RMA*).
-- **Pombo oficial da Pichau**: mascote presente no favicon, header, footer, drawer, hero, selos (builder, checkout, pedido, rastreio), newsletter e marcas d'água sutis, com variantes para Dark e White Mode.
+- **Pombo oficial & Mascote 3D da Pichau**: símbolo do pombo no favicon, header, footer, drawer, selos e marcas d'água, somado ao **pássaro mascote 3D gamer** no hero, banner do Monte Seu PC, configurador e newsletter.
 - **Monte Seu PC turbinado**: estimativa de FPS ao vivo (1080p / 1440p / 4K), mais GPUs/gabinetes e botão **Compartilhar Setup** (URL `#/monte-seu-pc?cpu=..&gpu=..`).
 - **PDP profunda**: tabela de especificações, avaliações com distribuição e formulário, e **comparador de produtos** (bandeja + modal).
 - **Checkout PIX completo**: formulário do comprador, QR Code SVG gerado no cliente e Pix Copia e Cola.
-- **Novas categorias**: Kit Upgrade, Gabinetes, Mousepads, Consoles & Games.
+- **Novas categorias**: **Energéticos Pichau** (Original, Maçã Verde, Zero, Protein Black Cherry Vice Edition e packs), Kit Upgrade, Gabinetes, Mousepads e Consoles & Games.
 
 ## Estrutura do Projeto
 
@@ -33,9 +33,9 @@ Reimaginação conceitual completa da loja **Pichau**, construída em **Vanilla 
 ├── css/
 │   └── styles.css      # Design system responsivo em Vanilla CSS (Dark Mode + White Mode)
 ├── js/
-│   ├── data.js         # Catálogo oficial de 28 produtos, departamentos, presets e etapas do PC Builder
+│   ├── data.js         # Catálogo oficial de 40 produtos, departamentos, presets e etapas do PC Builder
 │   └── app.js          # Roteador hash, catálogo paginado, Monte Seu PC, conta, rastreio e localStorage
-└── assets/pichau/      # Wordmarks oficiais, fotos recortadas, comparativo Antes × Depois e card OG 1200×630
+└── assets/pichau/      # Wordmarks oficiais, mascote 3D, fotos recortadas, Antes × Depois e card OG 1200×630
 ```
 
 ## Como Executar Localmente

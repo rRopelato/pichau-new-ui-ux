@@ -105,6 +105,7 @@
               <option value="mousepads">Mousepads</option>
               <option value="consoles">Consoles &amp; Games</option>
               <option value="chairs">Cadeiras Gamer</option>
+              <option value="energeticos">Energéticos Pichau</option>
             </select>
             <svg class="search-bar__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="m6 9 6 6 6-6"/>
@@ -250,6 +251,12 @@
           </svg>
           Cadeiras Gamer
         </a>
+        <a href="#/categoria/energeticos" class="subnav__item subnav__item--energy" data-nav-slug="energeticos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>
+          </svg>
+          Energéticos
+        </a>
         <a href="#/categoria/all" class="subnav__item" data-nav-slug="all">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" x2="7.01" y1="7" y2="7"/>
@@ -297,11 +304,16 @@
                   </a>
                 </div>
               </div>
-              <div class="hero-slide__visual">
+              <div class="hero-slide__visual hero-slide__visual--mascot">
                 <img
                   src="assets/pichau/hero_pichau_setup.webp"
                   alt="Setup Gamer Pichau oficial com gabinete RGB, placa de vídeo ASUS RTX 4070 Ti Super e monitor Pichau Centauri"
                   class="hero-slide__img"
+                />
+                <img
+                  src="assets/pichau/pichau_bird_3d_gamer.webp"
+                  alt="Mascote 3D da Pichau com headset gamer e óculos"
+                  class="hero-slide__mascot-3d"
                 />
               </div>
             </article>
@@ -357,9 +369,9 @@
               </div>
               <div class="hero-slide__visual">
                 <img
-                  src="assets/pichau/pc_cv450.webp"
-                  alt="PC Gamer Pichau com water cooler 240mm e fans RGB"
-                  class="hero-slide__img hero-slide__img--single"
+                  src="assets/pichau/pichau_bird_3d_builder.webp"
+                  alt="Mascote 3D da Pichau segurando um PC Gamer montado com fans RGB"
+                  class="hero-slide__img hero-slide__img--single hero-slide__img--mascot-full"
                 />
               </div>
             </article>
@@ -463,6 +475,10 @@
             <img src="assets/pichau/pc_cv450.webp" alt="PCs Prontos" class="category-chip__img" />
             <span class="category-chip__label">PCs Prontos</span>
           </button>
+          <button type="button" class="category-chip category-chip--energy" data-filter-cat="energeticos">
+            <img src="assets/pichau/energy_pichau_original.webp" alt="Energéticos Pichau" class="category-chip__img" />
+            <span class="category-chip__label">Energéticos</span>
+          </button>
         </div>
       </div>
     </section>
@@ -510,6 +526,7 @@
             <button type="button" class="filter-tab" data-cat="pcs" role="tab">PCs Prontos</button>
             <button type="button" class="filter-tab" data-cat="peripherals" role="tab">Periféricos</button>
             <button type="button" class="filter-tab" data-cat="chairs" role="tab">Cadeiras</button>
+            <button type="button" class="filter-tab" data-cat="energeticos" role="tab">Energéticos</button>
           </div>
 
           <div class="sort-control">
@@ -557,8 +574,16 @@
             </div>
           </div>
 
-          <div class="builder-preview" id="preset-preview">
-            <!-- Populated dynamically by js/app.js -->
+          <div class="builder-preview-wrap">
+            <div class="builder-preview" id="preset-preview">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+            <img
+              src="assets/pichau/pichau_bird_3d_builder.webp"
+              alt="Mascote 3D da Pichau segurando um PC Gamer montado"
+              class="builder-banner__mascot-3d"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
@@ -625,11 +650,11 @@
     </div>
     <div class="container">
       <div class="newsletter-bar">
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <img src="assets/pichau/pichau-pombo-red.webp" alt="" class="newsletter-bar__pombo" width="42" height="46" aria-hidden="true" />
+        <div class="newsletter-bar__lead">
+          <img src="assets/pichau/pichau_bird_3d_gamer.webp" alt="Mascote 3D da Pichau" class="newsletter-bar__mascot-3d" width="68" height="79" />
           <div>
             <h3 class="newsletter-bar__title">Receba ofertas exclusivas antes de acabar</h3>
-            <p class="newsletter-bar__desc">Alertas semanais de queda de preço em GPUs, processadores e setups prontos — sem spam.</p>
+            <p class="newsletter-bar__desc">Alertas semanais de queda de preço em GPUs, processadores, energéticos e setups prontos — sem spam.</p>
           </div>
         </div>
         <form class="newsletter-form" id="newsletter-form">
@@ -649,6 +674,7 @@
             <li><a href="#/categoria/pcs" class="footer-col__link">PCs Gamer Prontos</a></li>
             <li><a href="#/categoria/monitors" class="footer-col__link">Monitores Gamer</a></li>
             <li><a href="#/categoria/consoles" class="footer-col__link">Consoles &amp; Games</a></li>
+            <li><a href="#/categoria/energeticos" class="footer-col__link">Energéticos Pichau</a></li>
             <li><a href="#/monte-seu-pc" class="footer-col__link">Monte Seu PC</a></li>
           </ul>
         </div>

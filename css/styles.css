@@ -579,8 +579,8 @@ ul {
 .subnav__item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 11px;
+  gap: 5px;
+  padding: 7px 8px;
   border-radius: var(--radius-sm);
   font-size: 12.5px;
   font-weight: 500;
@@ -941,15 +941,15 @@ ul {
 
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
 }
 
 .category-chip {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 10px 11px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -4455,4 +4455,148 @@ html[data-theme="light"] {
     justify-content: space-between;
   }
 }
+
+/* ==========================================================================
+   16. 3D PICHAU BIRD MASCOT & ENERGÉTICOS CATEGORY ACCENTS
+   ========================================================================== */
+.subnav__item--energy {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.subnav__item--energy:hover,
+.subnav__item--energy.is-active {
+  color: #34D399;
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+:root[data-theme="light"] .subnav__item--energy {
+  color: #047857;
+}
+
+.category-chip--energy {
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.category-chip--energy:hover {
+  border-color: var(--emerald);
+}
+
+/* Hero Slide 1: 3D Bird Mascot peeking beside setup */
+.hero-slide__visual--mascot {
+  position: relative;
+}
+
+.hero-slide__mascot-3d {
+  position: absolute;
+  right: 8px;
+  bottom: 42px;
+  width: 175px;
+  max-height: 215px;
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.52));
+  transition: transform 0.35s ease;
+}
+
+.hero-card:hover .hero-slide__mascot-3d {
+  transform: translateY(-4px) rotate(-1.5deg);
+}
+
+.hero-slide__img--mascot-full {
+  max-height: 360px !important;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.48));
+}
+
+/* Monte Seu PC Banner on Home: 3D Builder Mascot */
+.builder-preview-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.builder-banner__mascot-3d {
+  position: absolute;
+  right: -22px;
+  bottom: -24px;
+  width: 148px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.48));
+}
+
+/* Full-page Monte Seu PC Header with 3D Mascot */
+.builder-head-mascot {
+  align-items: center;
+}
+
+.builder-head-mascot__left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.builder-head-mascot__img {
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.38));
+}
+
+/* Newsletter Bar 3D Mascot Avatar */
+.newsletter-bar__lead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.newsletter-bar__mascot-3d {
+  width: 68px;
+  height: 79px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+:root[data-theme="light"] .hero-slide__mascot-3d,
+:root[data-theme="light"] .builder-banner__mascot-3d,
+:root[data-theme="light"] .builder-head-mascot__img,
+:root[data-theme="light"] .newsletter-bar__mascot-3d {
+  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.22));
+}
+
+@media (max-width: 1120px) {
+  .categories-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hero-slide__mascot-3d {
+    width: 138px;
+    bottom: 48px;
+  }
+  .builder-banner__mascot-3d {
+    width: 118px;
+    right: -12px;
+    bottom: -16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-slide__mascot-3d {
+    width: 116px;
+    right: 4px;
+    bottom: 8px;
+  }
+  .builder-banner__mascot-3d {
+    display: none;
+  }
+  .builder-head-mascot__img {
+    width: 72px;
+  }
+}
+
 

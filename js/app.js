@@ -459,6 +459,7 @@
       gamepad: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="6"/></svg>',
       chair: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="5" y="11" width="14" height="6" rx="2"/><path d="M12 17v4M8 21h8"/></svg>',
       laptop: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
+      bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="color: var(--emerald);"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>',
       flame: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--crimson);"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
     };
     return icons[name] || icons.cpu;
@@ -661,7 +662,8 @@
       { slug: 'mousepads', label: 'Mousepads Gamer' },
       { slug: 'consoles', label: 'Consoles & Games' },
       { slug: 'notebooks', label: 'Notebooks' },
-      { slug: 'chairs', label: 'Cadeiras Gamer' }
+      { slug: 'chairs', label: 'Cadeiras Gamer' },
+      { slug: 'energeticos', label: 'Energéticos Pichau' }
     ];
 
     const priceRanges = [
@@ -1015,16 +1017,23 @@
         <span class="breadcrumb__current">Monte Seu PC</span>
       </nav>
 
-      <div class="category-head">
-        <div>
-          <span class="pombo-seal" style="margin-bottom: 10px;">
-            <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="18" height="20" />
-            Montagem Oficial Pichau • BIOS Atualizada
-          </span>
-          <h1 class="category-head__title">Monte Seu PC Sob Medida</h1>
-          <p class="category-head__meta">
-            Selecione peça por peça com trava de socket, consumo em Watts e estimativa de FPS ao vivo
-          </p>
+      <div class="category-head builder-head-mascot">
+        <div class="builder-head-mascot__left">
+          <img
+            src="assets/pichau/pichau_bird_3d_builder.webp"
+            alt="Mascote 3D da Pichau segurando um PC Gamer RGB"
+            class="builder-head-mascot__img"
+          />
+          <div>
+            <span class="pombo-seal" style="margin-bottom: 10px;">
+              <img src="assets/pichau/pichau-pombo-red.webp" alt="" width="18" height="20" />
+              Montagem Oficial Pichau • BIOS Atualizada
+            </span>
+            <h1 class="category-head__title">Monte Seu PC Sob Medida</h1>
+            <p class="category-head__meta">
+              Selecione peça por peça com trava de socket, consumo em Watts e estimativa de FPS ao vivo
+            </p>
+          </div>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button type="button" class="btn-secondary" id="builder-share-btn" style="font-size: 13px;">Compartilhar Setup</button>
